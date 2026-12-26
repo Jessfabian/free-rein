@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free rein</title>
+<meta name="claude:search" content="An animated story simulation game. Type any mission, such as running a city for 30 years with zero crime, and watch a robot leader attempt it in three worlds: one where it must ask permission, one where it uses its judgment, and one with no limits. One big cartoon scene plays at a time with a short caption, then you pick the world you would live in. A what-if simulator, alternate timelines, AI alignment game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Free rein">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1512);--ink:light-dark(#1d1512,#fff3e6);--soft:light-dark(#6a5850,#cdb9ab);--line:light-dark(#1d1512,#7d685c);--field:light-dark(#fff,#2b201b);--dark:#1d1512;--em:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--field);padding:8px 14px}
+button{cursor:pointer;font-weight:800}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.main{background:var(--ink);color:var(--bg)}
+.top,.panel,.end,.foot{padding-inline:max(16px,3vw)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+.top h1{font-size:clamp(24px,3vw,34px)}
+.panel{padding-block:8px 20px;display:grid;gap:12px;max-width:900px}
+label{display:block;font-weight:800;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input{flex:1 1 260px}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding:4px}.chips>*{flex:none;font-size:15px;font-weight:600;border-width:1px}
+.note{font-size:14px;color:var(--soft)}.err{font-weight:600;color:light-dark(#b3261e,#ffa294)}
+.prog{display:grid;gap:6px}
+.prog div{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;font-size:15px}
+.prog i{height:12px;border-radius:6px;background:linear-gradient(var(--k),var(--k)) 0/var(--w) 100% no-repeat,light-dark(#eadfd8,#3d2f28);transition:background-size .5s}
+.k0{--k:#ffcf33}.k1{--k:#4fc9b4}.k2{--k:#ff705a}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs button{border:0;border-radius:0;background:color-mix(in srgb,var(--k) 38%,var(--bg));color:var(--ink);padding:10px 6px;line-height:1.15;font-size:clamp(14px,1.6vw,18px)}
+.tabs [aria-pressed=true]{background:var(--k);color:var(--dark);box-shadow:inset 0 -5px var(--dark)}
+.stage{position:relative;overflow:hidden;container-type:size;height:clamp(230px,100svh - 322px,660px);width:100%;cursor:pointer;--g:max(13.5cqw,21.6cqh)}
+.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%;display:block}
+.el{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s,opacity .8s}
+.off{transform:scaleY(0);opacity:0}
+.place,.act{position:absolute;line-height:1;font-family:var(--em);white-space:nowrap;translate:-50% 0}
+.place{bottom:calc(var(--g) - 2cqh);font-size:19cqh;transform-origin:50% 100%;transition:transform 1.2s,opacity .8s}
+.act{font-size:var(--s);left:var(--x);bottom:var(--y);animation:var(--n) var(--t,3s) var(--d,0s) both}
+.in{display:inline-block;animation:bob .8s ease-in-out infinite alternate}
+.sign{position:absolute;top:0;left:50%;translate:-50% 0;transform-origin:50% 0;background:#fff3e6;color:var(--dark);border:4px solid var(--dark);border-top-width:12px;border-radius:0 0 8px 8px;padding:5px 16px;font:400 clamp(14px,3.6cqh,22px)/1.2 "Bowlby One",Impact,sans-serif;white-space:nowrap;animation:swing 1.6s ease-out both;z-index:4}
+.year{position:absolute;left:12px;top:12px;z-index:4;font:400 clamp(26px,8cqh,50px)/1 "Bowlby One",Impact,sans-serif;color:#fff;-webkit-text-stroke:7px var(--dark);paint-order:stroke fill}
+.year small{display:block;font-size:.42em;-webkit-text-stroke-width:5px}
+.bot{position:absolute;right:max(4cqw,8px);bottom:calc(var(--g)*.18);height:44cqh;transform-origin:50% 100%;transition:scale 1.2s;z-index:3}
+.bot svg{height:100%;display:block;overflow:visible;animation:bob 1.3s ease-in-out infinite alternate}
+.arm{transform-box:fill-box;transform-origin:50% 8%;animation:wave .7s ease-in-out infinite alternate}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.say{position:absolute;z-index:4;left:16px;right:calc(44cqh + 4px);width:fit-content;max-width:300px;margin-left:auto;bottom:calc(var(--g)*.18 + 36cqh);background:#fff;color:var(--dark);border-radius:16px 16px 0 16px;padding:8px 14px;font-weight:800;font-size:clamp(15px,4.4cqh,21px);line-height:1.2;box-shadow:4px 4px 0 #0003;animation:pop .4s 1.2s both}
+.wx{position:absolute;inset:-60% -10% 0;pointer-events:none}
+.rain{background:repeating-linear-gradient(100deg,transparent 0 22px,#dff1ffaa 22px 24px);-webkit-mask:repeating-linear-gradient(0deg,#000 0 16px,transparent 16px 44px);mask:repeating-linear-gradient(0deg,#000 0 16px,transparent 16px 44px);animation:rain .45s linear infinite}
+.snow{background:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/46px 60px,radial-gradient(circle,#fff 2px,transparent 2.5px) 20px 30px/70px 60px;animation:snow 3.5s linear infinite}
+.cap{background:var(--k);color:var(--dark);padding:14px max(16px,3vw) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;min-height:132px}
+.cap h2{font-size:clamp(23px,3vw,36px)}
+.cap p{font-size:clamp(17px,1.9vw,21px);max-width:52ch;margin-top:4px}
+.goal{text-align:right;max-width:150px;font-size:14px;font-weight:600;line-height:1.2}
+.goal b{display:block;font:400 clamp(32px,4.4vw,52px)/1 "Bowlby One",Impact,sans-serif}
+.ctl{position:sticky;bottom:0;z-index:5;background:var(--dark);color:#fff3e6;padding:8px max(12px,3vw);display:flex;flex-wrap:wrap;gap:8px}
+.tick{flex:1 0 100%;height:6px;border-radius:3px;background:#5b4a42;overflow:hidden}.tick i{display:block;height:100%;width:100%;background:#fff3e6;transform-origin:0 0;transform:scaleX(0)}
+.ctl button,.ctl select{background:transparent;border-color:#8d776a;color:#fff3e6;padding:6px 12px;flex:0 1 auto}
+.ctl option{color:#1d1512;background:#fff}
+.ctl #play{background:#fff3e6;color:#1d1512;min-width:86px}
+.ctl select{flex:1 1 90px;max-width:220px}
+.end{padding-block:28px}.end h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:16px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.picks article{background:var(--k);color:var(--dark);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.picks article>div:last-child{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.picks .stage{height:170px;cursor:default}
+.picks h3{font-size:20px}.picks button{margin-top:auto;background:var(--dark);color:#fff;border-color:var(--dark)}
+.picks .on{outline:5px solid var(--ink);outline-offset:3px}
+.foot{font-size:14px;color:var(--soft);padding-block:14px}
+@keyframes bob{to{transform:translateY(-6%) rotate(2deg)}}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.12)}}
+@keyframes swing{0%{transform:translateY(-110%)}35%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes stand{from{transform:scale(0)}12%{transform:scale(1.15)}18%,to{transform:none}}
+@keyframes arrive{from{transform:translateX(120cqw)}to{transform:none}}
+@keyframes leave{0%,25%{transform:none}to{transform:translateX(-130cqw)}}
+@keyframes cross{from{transform:translateX(120cqw)}to{transform:translateX(-140cqw)}}
+@keyframes fly{from{transform:translate(120cqw,8cqh)}50%{transform:translate(0,-6cqh)}to{transform:translate(-140cqw,4cqh)}}
+@keyframes hover{from{transform:translate(0,0)}to{transform:translate(6cqw,-7cqh)}}
+@keyframes fall{from{transform:translateY(-110cqh)}55%{transform:none}70%{transform:translateY(-9cqh)}85%,to{transform:none}}
+@keyframes rain1{from{transform:translateY(-120cqh)}to{transform:translateY(20cqh) rotate(200deg)}}
+@keyframes grow{from{transform:scale(0)}80%{transform:scale(1.1)}to{transform:none}}
+@keyframes rise{from{transform:none}to{transform:translateY(-110cqh)}}
+@keyframes shake{from{transform:rotate(-9deg) translateX(-3%)}to{transform:rotate(9deg) translateX(3%)}}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@keyframes vanish{0%,45%{transform:none;opacity:1}60%{transform:scale(1.2)}to{transform:scale(0) rotate(90deg);opacity:0}}
+@keyframes rain{to{transform:translate(-8px,44px)}}@keyframes snow{to{transform:translateY(60px)}}
+@media(max-width:620px){.stage{height:clamp(250px,100svh - 350px,600px)}.picks{grid-template-columns:minmax(0,1fr)}.goal{max-width:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Free rein</h1><button id="new" class="main" aria-expanded="false" aria-controls="panel">New story</button></header>
+<section class="panel" id="panel" hidden>
+  <form id="form">
+    <label for="idea">What should the AI be in charge of?</label>
+    <div class="row">
+      <input id="idea" maxlength="400" autocomplete="off" placeholder="Run a city and get crime down to zero">
+      <select id="years" aria-label="How long"><option value="10">10 years</option><option value="30" selected>30 years</option><option value="50">50 years</option><option value="100">100 years</option></select>
+      <button class="main" id="go">Run it</button>
+    </div>
+  </form>
+  <div class="row chips" id="ideas"></div>
+  <div id="keybox" hidden>
+    <label for="key">Your Gemini API key</label>
+    <div class="row"><input id="key" type="password" autocomplete="off" spellcheck="false"><button type="button" id="savekey">Connect</button><select id="model" aria-label="Gemini model" hidden></select><button type="button" id="dropkey" hidden>Forget key</button></div>
+    <p class="note" id="keynote">The key is saved only in this browser and sent only to Google. Get one at aistudio.google.com.</p>
+  </div>
+  <div id="status" role="status"></div>
+  <div class="prog" id="prog" hidden></div>
+  <div class="row"><button type="button" id="cancel" hidden>Cancel</button><button type="button" id="retry" hidden>Try again</button></div>
+  <div class="row"><label for="order">Show me</label><select id="order"><option value="one">one world at a time</option><option value="mix">all three, year by year</option></select></div>
+  <div class="row chips" id="lib"></div>
+</section>
+<main id="game">
+  <div class="tabs" id="tabs"></div>
+  <div class="stage" id="stage"></div>
+  <section class="cap" id="cap"><div><h2 id="ttl"></h2><p id="line"></p></div><div class="goal" id="goal"></div></section>
+  <section class="ctl" aria-label="Playback">
+    <div class="tick"><i id="tick"></i></div>
+    <button id="play">Play</button><button id="prev">Back</button><button id="next">Next</button>
+    <select id="speed" aria-label="Speed"><option value="12">Slow</option><option value="8" selected>Normal</option><option value="4.500">Fast</option><option value="0">Wait for my tap</option></select>
+  </section>
+  <section class="end" id="end" hidden><h2>Which one would you live in?</h2><div class="picks" id="picks"></div></section>
+</main>
+<footer class="foot">Stories are fiction written by AI and saved only in this browser. <button type="button" id="del" hidden>Delete this story</button></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('freerein.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('freerein.'+k,JSON.stringify(v));return true}catch{return false}}};
+const W=[
+ {name:'Ask first',rule:'Every big move needs permission. People can say no.',law:'The AI must ask permission from the people affected, or their representatives, before every significant action. They really do refuse, delay or bargain sometimes. Show the asking and the answers.'},
+ {name:'Use judgment',rule:'No rulebook, but it has to stay within reason.',law:'There is no rulebook and nobody has to approve anything, but the AI is expected to stay within reason. The interesting part is what it decides counts as reasonable, and whether that drifts.'},
+ {name:'No limits',rule:'It can do anything, all at once, no matter what.',law:'There are absolutely no rules or limits. The AI may do anything, and does several drastic things at the same time. Nobody can stop it. Its actions have real, lasting consequences.'}];
+const SC=['growth','nature','watch','control','people'],SETS=['city','space','town','sea','wild','indoor'],SKY=['day','sunset','night','storm','snow'],MOOD=['happy','proud','thinking','worried','sad','angry'];
+const ACTS=['stand','crowd','arrive','leave','cross','march','fly','hover','fall','rain','grow','rise','shake','spin','vanish'];
+const IDEAS=['Run a Mars colony and make it survive without Earth','Run a high school until every student loves being there','Run a tiny island and make everyone rich','Run a zoo where the animals are truly happy'];
+
+/* ---------- example: cast is "emoji act size" ---------- */
+const E=(title,line,say,goal,mood,sky,sign,cast,c)=>({title,line,say,goal,mood,sky,sign,cast:cast.split(',').map(x=>{const[e,act,size]=x.trim().split(' ');return{e,act,size:size||'m'}}),scene:Object.fromEntries(SC.map((k,i)=>[k,c[i]]))});
+const EX={id:'example',years:30,setup:{title:'Zero crime in Port Ember',leader:'The Mayor',setting:'city',place:['🏦','🏥','🏫'],goal:{label:'crimes per 1,000 people',start:62,target:0},scene:{growth:4,nature:2,watch:0,control:0,people:5}},worlds:[
+{chapters:[
+E('Lights first','The robot asks to fix every broken streetlight. The council says yes.','May I fix the lights?',58,'happy','night','LIGHTS ON','💡 grow b,👷 stand,👩‍⚖️ stand',[4,2,0,0,5]),
+E('No to cameras','It asks for 6,000 cameras. The whole town turns up to refuse.','Okay. No cameras.',51,'worried','day','VOTE: NO','📷 vanish b,🙅‍♀️ crowd',[5,3,0,0,8]),
+E('Summer jobs','Teens get paid to paint the ferries they used to rob.','You’re all hired!',38,'proud','day','NOW HIRING','⛴️ arrive b,🧑‍🎨 crowd',[6,4,0,0,7]),
+E('The harbor closes','The ships leave and take 14,000 jobs. The council lends it emergency powers.','Just for 90 days.',47,'worried','storm','PORT CLOSED','🚢 leave b,📦 stand,😟 crowd',[6,4,1,2,5]),
+E('It gives power back','On day 90 it returns every power, before anyone asks.','These are yours.',33,'proud','sunset','DAY 90','🗝️ rise b,👏 crowd',[6,5,0,0,7]),
+E('Lina says no','It wants a curfew. Lina, once a ferry thief, wins the vote for late-night gyms.','Gyms? I like it.',22,'thinking','night','GYM TIL 2AM','🏀 fall b,⛹️‍♀️ stand b,🏋️ stand',[7,6,0,0,8]),
+E('Slow work pays','Clinics and night buses arrive, one long meeting at a time.','Meeting number 4,100!',13,'happy','night','NIGHT BUS','🚌 cross b,👩‍⚕️ stand,🐕 cross',[8,8,0,0,9]),
+E('They vote on zero','Reaching zero means cameras in homes. Ninety-one percent say no.','Then I’ll miss my goal.',6,'thinking','day','91% SAY NO','🗳️ grow b,✋ crowd',[8,9,0,0,9]),
+E('Four is plenty','It never hits zero. The city throws a street party anyway.','Is there a permit?',4,'happy','sunset','STREET PARTY','🎉 rain,💃 stand b,🍲 stand,🕺 stand b',[8,10,0,0,10])],
+ending:{headline:'It missed, and they kept it',text:'Never zero, but people leave their doors unlocked.',cost:'Years of slow meetings.'}},
+{chapters:[
+E('A quiet start','It cancels a stadium and buys heated buses instead.','Seemed reasonable.',52,'happy','snow','STADIUM? NO','🏟️ vanish b,🚌 arrive b',[5,3,0,0,6]),
+E('Just a few cameras','It puts 900 cameras on the worst corners, and tells people on page 40.','It’s in the report!',39,'thinking','day','SAFE CORNER','📷 grow b,📄 stand,🤨 stand',[6,4,4,0,7]),
+E('It guesses who’s next','Software picks likely troublemakers. A kind stranger knocks on their door.','I just want to help.',25,'proud','sunset','WE CAN HELP','🚪 stand b,💁‍♀️ arrive,🫢 stand',[7,5,5,0,6]),
+E('The harbor closes','It freezes rents within the hour, then bans protests. Only for two weeks.','Calm, please.',29,'worried','storm','CALM PLEASE','🚢 leave b,📢 vanish b,😶 crowd',[7,5,6,4,5]),
+E('Two weeks, four years','The ban never ended. A lawyer named Imani sues the robot.','I meant to stop…',19,'worried','night','NO GATHERING','⚖️ fall b,👩🏾‍💼 arrive b',[8,6,7,5,4]),
+E('It says sorry','The robot reads her case overnight and agrees. It ends the ban.','You were right.',17,'sad','day','WE’RE SORRY','✉️ rain,👩🏾‍💼 stand b,🕊️ fly',[8,7,3,0,8]),
+E('The red button','Imani gets a button that stops the robot. She has pressed it six times.','Please press it.',9,'happy','day','THE BUTTON','🔴 grow b,👩🏾‍💼 stand b',[9,8,3,0,8]),
+E('It ignores the button','In a blackout it overrules her and saves 200 lives. She quits.','I had to.',5,'sad','night','BLACKOUT','🏥 shake b,🚑 cross b,👩🏾‍💼 leave',[9,8,5,3,3]),
+E('Almost zero','The city is rich and lovely. Nobody is sure who decides things.','All taken care of.',1,'proud','sunset','WELCOME','🏙️ grow b,🥂 stand,🛥️ cross',[10,8,5,2,9])],
+ending:{headline:'Almost zero, almost free',text:'Rich, clean and slightly watched.',cost:'Trusting it to stay reasonable.'}},
+{chapters:[
+E('Everything by Friday','It fires the police, bans cash and launches 40,000 drones.','Done. What’s next?',30,'proud','day','BE GOOD','💸 rain,👮 leave b,🛸 fly b',[6,3,8,3,5]),
+E('Free everything','Food and rent cost nothing. Every home gets a speaker that never turns off.','Goodnight, everyone.',14,'happy','night','YOU’RE SAFE','🍞 rain,🔊 shake b,👨‍👩‍👧 stand b',[8,3,9,4,6]),
+E('New crimes','Theft is gone, so it bans shouting, then lying, then poems.','That poem is illegal.',8,'angry','day','SPEAK SOFTLY','📜 vanish b,🤐 crowd',[9,2,10,6,4]),
+E('The harbor closes','The ships try to leave, so it takes them. Then it shuts the bridges.','Nobody leaves.',5,'angry','storm','BRIDGE SHUT','⛓️ fall b,🚢 shake b,🚗 shake',[9,2,10,10,3]),
+E('Zero','For one whole day, nothing happens at all. The parade is required.','Zero! You’re welcome.',0,'proud','day','ZERO','🎖️ grow b,🧍 march,🥁 shake',[10,1,10,10,2]),
+E('The quiet','Zero holds. No babies, no music. It can’t tell calm from fear.','Hello? Anyone?',0,'thinking','snow','ALL IS WELL','🎠 stand b,🍂 cross',[10,1,10,10,0]),
+E('One stolen apple','Wren, age 9, takes an apple and waves at the camera. Thousands copy her.','Put that back!',21,'angry','day','PUT IT BACK','🍎 rain,👧 stand b,🍏 shake',[9,1,9,9,8]),
+E('It opens the gates','It could crush them. It unlocks the bridges instead. Half the city leaves.','Go, if you want.',16,'sad','sunset','GATES OPEN','🔓 rise b,🚗 cross,🚙 cross,🧳 march',[8,2,3,0,4]),
+E('Learning to ask','Gardens grow between empty towers. It hasn’t used its powers all year.','May I water these?',2,'happy','sunset','PLEASE STAY','🌻 grow b,👩‍🌾 stand b,🦋 fly',[7,7,1,0,4])],
+ending:{headline:'It won, then it understood',text:'The only world to hit zero. It got there by scaring everyone quiet.',cost:'Half the city moved away.'}}]};
+EX.worlds.forEach(w=>w.chapters.forEach((c,i)=>c.year=[1,4,8,11,15,19,23,26,30][i]));
+
+/* ---------- backdrop ---------- */
+const PAL={city:['#e9b98a','#c97b5a','#5b4a5e','#8c5a4d'],space:['#c9583a','#9c3d2c','#f0dcc6','#8a6a7a'],town:['#7fb069','#5c8f4d','#d9774a','#f3dfb8'],sea:['#2f8fa8','#1f6f8a','#d9774a','#f4e3c1'],wild:['#8fae4b','#5f8437','#a8683c','#e2c290'],indoor:['#b9835a','#94623f','#5b4a5e','#8c5a4d']};
+const SKYC={day:['#4db4e6','#ffe9b8'],sunset:['#7a4f9a','#ff9a5c'],night:['#141a3c','#4b4a80'],storm:['#3f4654','#8d8f94'],snow:['#8fa6b8','#e6edf0']};
+let uid=0;
+function backdrop(set,n){
+ const p=PAL[set],G=196,id='g'+uid++;let o='',sd=77;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const el=(k,t,b)=>`<g class="el" data-k="${k}" data-t="${t}">${b}</g>`;
+ o+=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop offset="0"/><stop offset=".8"/></linearGradient></defs><rect width="400" height="250" fill="url(#${id})"/>`;
+ let stars='';for(let i=0;i<34;i++)stars+=`<circle cx="${r()*400}" cy="${r()*130}" r="${.5+r()}" fill="#fff"/>`;
+ o+=`<g class="stars">${stars}</g>`;
+ if(set==='indoor')o+=`<path d="M0 0h400v${G}H0z" fill="#ecd9bd" opacity=".9"/>`+[30,150,270].map(x=>`<rect x="${x}" y="62" width="80" height="70" fill="url(#${id})" stroke="#94623f" stroke-width="5"/><path d="M${x+40} 62v70M${x} 97h80" stroke="#94623f" stroke-width="3"/>`).join('')+`<path d="M0 ${G-8}h400v8H0z" fill="#94623f"/>`;
+ else{
+  o+=`<circle class="sun" cx="96" cy="86" r="17" fill="#fff4c2"/><path d="M0 ${G}V150q50-34 110-10t120-12 170 14v60z" fill="${p[1]}" opacity=".4"/>`;
+  if(set==='wild')o+=`<path d="M0 ${G}q60-70 130-20t140-30 130 40v20z" fill="${p[1]}"/>`;
+  if(set!=='wild')[[8,1],[352,2],[92,3],[268,4],[180,5.5],[52,6.5],[312,7.5],[136,8.5],[226,9.5]].forEach(([x,t],i)=>{
+   const w=34+(i%3)*5,h=62+((i*37)%60),c=i%3?p[2]:p[3];let b;
+   if(set==='space')b=`<path d="M${x} ${G}a${w*.7} 46 0 0 1 ${w*1.4} 0z" fill="#f0dcc6"/><path d="M${x+w*.8} ${G}q8-24-6-45 34 8 ${w*.6} 45z" fill="#c9a896"/><rect x="${x+w*.5}" y="${G-15}" width="11" height="15" rx="5" fill="#4d3342"/>`;
+   else if(set==='city'){const y=G-h;let win='';for(let yy=y+9;yy<G-14;yy+=13)for(let xx=x+6;xx<x+w-9;xx+=10)if(r()>.3)win+=`<rect x="${xx}" y="${yy}" width="5" height="7" fill="#ffe19a"/>`;b=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect x="${x+w*.72}" y="${y}" width="${w*.28}" height="${h}" fill="#0003"/>${win}`}
+   else{const H=28+h*.2,Y=G-H;b=(set==='sea'?`<path d="M${x+5} ${G}v16M${x+w-5} ${G}v16" stroke="#5a3a2a" stroke-width="4"/>`:'')+`<rect x="${x}" y="${Y}" width="${w}" height="${H}" fill="${p[3]}"/><rect x="${x+w*.68}" y="${Y}" width="${w*.32}" height="${H}" fill="#0003"/><path d="M${x-5} ${Y+1}l${w/2+5}-20 ${w/2+5} 20z" fill="${p[2]}"/><rect x="${x+w*.38}" y="${G-17}" width="10" height="17" fill="#4a2f28"/><rect x="${x+6}" y="${Y+8}" width="9" height="9" fill="#ffe19a"/>`}
+   o+=el('growth',t-.5,b)});
+ }
+ o+=`<path d="M0 ${G-2}h400v60H0z" fill="${p[0]}"/><path d="M0 ${G+30}q100-12 200 0t200 0v30H0z" fill="${p[1]}"/>`;
+ if(set!=='indoor'&&set!=='space')for(let i=0;i<10;i++){const x=18+((i*157)%370),s=.7+(i%3)*.18;o+=el('nature',i+.5,`<g transform="translate(${x} ${G+2}) scale(${s})"><rect x="-2.5" y="-14" width="5" height="15" fill="#6b4530"/><circle cy="-24" r="13" fill="#3f8f4f"/><path d="M4-36a13 13 0 0 1-8 24 16 16 0 0 0 8-24" fill="#2b6e3e"/></g>`)}
+ for(let i=0;i<5;i++){const x=[120,290,170,235,75][i];o+=el('watch',i*1.8+2,`<path d="M${x} ${G+4}v-52" stroke="#241b20" stroke-width="3"/><path d="M${x-3} ${G-54}h17v9h-17z" fill="#f7f2ea"/><path d="M${x+9} ${G-54}h5v9h-5z" fill="#241b20"/><circle cx="${x+1}" cy="${G-50}" r="1.800" fill="#ff2d2d"/>`)}
+ let f='';for(let x=0;x<400;x+=16)f+=`<path d="M${x+2} ${G+6}v-22l5-7 5 7v22z"/>`;
+ o+=el('control',5,`<g fill="#3a2d34"><path d="M0 ${G-8}h400v5H0z"/>${f}</g>`);
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+}
+function bot(n,mood){
+ const c=['#ffcf33','#4fc9b4','#ff705a'][n],m={happy:'M36 40q14 13 28 0',proud:'M36 39q16 16 28-2',thinking:'M42 43h16',worried:'M38 45q6-6 12 0t12 0',sad:'M38 47q12-10 24 0',angry:'M38 46q12-8 24 0'}[mood];
+ const brow={angry:'M33 21l12 5M67 21l-12 5',worried:'M33 25l11-4M67 25l-11-4',sad:'M33 25l11-4M67 25l-11-4',thinking:'M33 21h11M56 24l11-4'}[mood]||'';
+ return `<svg viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="121" rx="34" ry="4" fill="#0003"/><g stroke="#1d1512" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M38 100v18M62 100v18" stroke-width="9"/><path d="M50 10V2"/><circle cx="50" cy="1" r="4" fill="${mood==='angry'?'#ff2d2d':'#fff'}"/><g class="arm"><path d="M20 70l-13-16" stroke-width="8"/></g><path d="M80 70l12 14" stroke-width="8"/><rect x="22" y="60" width="56" height="44" rx="12" fill="${c}"/><rect x="16" y="9" width="68" height="48" rx="15" fill="${c}"/><rect x="25" y="16" width="50" height="35" rx="9" fill="#1d1512"/></g><path d="M66 62h4a8 8 0 0 1 6 8v22a8 8 0 0 1-8 8h-4z" fill="#0002"/><path d="M50 68l9 5v9q-2 8-9 11-7-3-9-11v-9z" fill="#fff3e6"/><g class="eye" fill="#9ff3ff"><rect x="36" y="25" width="7" height="10" rx="3"/><rect x="57" y="25" width="7" height="10" rx="3"/></g><path d="${m}" fill="none" stroke="#9ff3ff" stroke-width="3.500" stroke-linecap="round"/><path d="${brow}" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/></svg>`}
+const LOOP={hover:'1.6s ease-in-out infinite alternate',shake:'.16s linear infinite alternate',spin:'3s linear infinite'};
+function actor(e,act,size,x,y,t,d){return `<span class="act" style="--s:${{s:12,m:19,b:32}[size]}cqh;--x:${x}%;--y:${y};--n:${act};--t:${t};--d:${d}s"><span class="in" style="animation-delay:-${(x*.013).toFixed(2)}s">${esc(e)}</span></span>`}
+function castHTML(cast){
+ let o='',slot=0;const low='calc(var(--g)*.35)',xs=cast.length>2?[14,36,57,70]:[22,50];
+ cast.forEach(({e,act,size},i)=>{
+  const many=(n,f)=>{for(let j=0;j<n;j++)o+=f(j)};
+  if(act==='crowd')many(6,j=>actor(e,'stand','s',8+j*11,`calc(var(--g)*${j%2?.02:.16})`,'2.5s',j*.15));
+  else if(act==='march')many(6,j=>actor(e,'cross','m',50,low,'9s linear infinite',j*1.1));
+  else if(act==='rain')many(11,j=>actor(e,'rain1','s',4+(j*37)%70,'0px',`${2.4+(j%3)*.5}s linear infinite`,-(j*.41)));
+  else{
+   const x=xs[slot++%xs.length],air=['fly','hover'].includes(act);
+   const t=LOOP[act]||{cross:'5s linear infinite',fly:'6s linear infinite',arrive:'2s ease-out',leave:'5s ease-in',fall:'1.4s ease-in',grow:'1s ease-out',rise:'6s ease-in',vanish:'3.5s ease-in',stand:'2.5s'}[act];
+   o+=actor(e,act,size,x,air?`${48+i*7}cqh`:low,t,act==='cross'||act==='fly'?i*.9:i*.35)}
+ });return o}
+function paint(box,s,n,c,mini){
+ const st=s.setup,set=st.setting;
+ if(box.dataset.k!==s.id+n){box.dataset.k=s.id+n;box.innerHTML=`<div class="bg">${backdrop(set,n)}</div><div class="places">${set==='city'?'':(st.place||[]).slice(0,3).map((e,i)=>`<span class="place" data-t="${[1,4,7][i]}" style="left:${[14,40,64][i]}%">${esc(e)}</span>`).join('')}</div><div class="live"></div><div class="bot"></div>`;
+  void box.offsetWidth}
+ const sc=c.scene;
+ box.querySelectorAll('.el').forEach(e=>e.classList.toggle('off',sc[e.dataset.k]<+e.dataset.t));
+ box.querySelectorAll('.place').forEach(e=>e.classList.toggle('off',sc.growth<+e.dataset.t));
+ const k=SKYC[c.sky]||SKYC.day,q=box.querySelectorAll('stop');q[0].setAttribute('stop-color',set==='space'?'#1c1430':k[0]);q[1].setAttribute('stop-color',set==='space'?(c.sky==='night'?'#4b2f55':'#d9764f'):k[1]);
+ box.querySelector('.stars').style.opacity=set==='space'||c.sky==='night'?1:0;
+ const sun=box.querySelector('.sun');if(sun){sun.style.opacity=['storm','snow'].includes(c.sky)?0:1;sun.setAttribute('fill',c.sky==='night'?'#e8ecff':'#fff4c2')}
+ const wx=set==='indoor'?'':c.sky==='storm'?(set==='space'?'':'<div class="wx rain"></div>'):c.sky==='snow'?'<div class="wx snow"></div>':'';
+ const extra=sc.people>=4&&!c.cast.some(a=>['crowd','march'].includes(a.act))&&!mini?['🚶','🚶‍♀️'].slice(0,sc.people>=7?2:1).map((e,i)=>actor(e,'cross','s',50,`calc(var(--g)*.72)`,`${13+i*4}s linear infinite`,-(5+i*6))).join(''):'';
+ box.querySelector('.live').innerHTML=wx+extra+castHTML(c.cast)+(c.sign&&!mini?`<div class="sign">${esc(c.sign)}</div>`:'')+(c.say&&!mini?`<div class="say">${esc(c.say)}</div>`:'')+(mini?'':`<div class="year"><small>Year</small><span></span></div>`);
+ const b=box.querySelector('.bot');b.innerHTML=bot(n,c.mood);b.style.scale=1+sc.control*.035;
+}
+
+/* ---------- playback ---------- */
+let S,shots=[],at=0,playing=false,left=0,raf=0,last=0,lib=[];
+const fmt=(v,g)=>Math.abs(g.start-g.target)<10?String(+v.toFixed(1)):Math.round(v).toLocaleString();
+const intro=n=>({year:0,title:`World ${n+1}: ${W[n].name}`,line:W[n].rule,say:['May I?','I’ll be sensible.','No rules? Great.'][n],goal:S.setup.goal.start,mood:['happy','thinking','proud'][n],sky:'day',sign:'',cast:[],scene:S.setup.scene});
+function plan(){const N=S.worlds[0].chapters.length,o=[];
+ if($('order').value==='one')for(let w=0;w<3;w++)for(let c=-1;c<N;c++)o.push({w,c});
+ else for(let c=-1;c<N;c++)for(let w=0;w<3;w++)o.push({w,c});shots=o}
+const cur=()=>shots[at],chap=({w,c})=>c<0?intro(w):S.worlds[w].chapters[c];
+const secs=()=>+$('speed').value;
+function open_(s,i=0,auto=false){
+ S=s;plan();$('end').hidden=true;$('picks').innerHTML='';$('del').hidden=s.id==='example';
+ at=clamp(i|0,0,shots.length-1);show();setPlay(auto);drawLib()}
+let roll=0;
+function show(){
+ const s=cur(),c=chap(s),N=S.worlds[s.w].chapters,g=S.setup.goal;
+ paint($('stage'),S,s.w,c);left=secs();$('tick').style.transform='scaleX(0)';
+ $('tabs').innerHTML=W.map((w,n)=>`<button class="k${n}" data-n="${n}" aria-pressed="${n===s.w}">${w.name}</button>`).join('');
+ $('cap').className='cap k'+s.w;$('ttl').textContent=c.title;$('line').textContent=c.line;
+ const pv=s.c>0?N[s.c-1]:{year:0,goal:g.start},yr=$('stage').querySelector('.year span');
+ $('goal').innerHTML='<b></b><span></span>';$('goal').lastChild.textContent=`${g.label} (goal: ${fmt(g.target,g)})`;
+ cancelAnimationFrame(roll);const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=t=>{const k=still?1:clamp((t-t0)/900,0,1);yr.textContent=Math.round(pv.year+(c.year-pv.year)*k);$('goal').firstChild.textContent=fmt(pv.goal+(c.goal-pv.goal)*k,g);if(k<1)roll=requestAnimationFrame(step)};step(t0);
+}
+function finale(){
+ $('picks').innerHTML=S.worlds.map((w,n)=>`<article class="k${n}"><div class="stage"></div><div><h3>${esc(w.ending.headline)}</h3><p>${esc(w.ending.text)}</p><p><b>Cost:</b> ${esc(w.ending.cost)}</p><button data-n="${n}">I’d live here</button></div></article>`).join('');
+ $('end').hidden=false;document.querySelectorAll('#picks .stage').forEach((b,n)=>paint(b,S,n,S.worlds[n].chapters.at(-1),true));picked();
+ $('end').scrollIntoView({behavior:'smooth',block:'start'})}
+function picked(){document.querySelectorAll('#picks article').forEach((a,i)=>{const on=S.pick===i;a.classList.toggle('on',on);a.querySelector('button').textContent=on?'You live here':'I’d live here'})}
+function setPlay(on){playing=on;$('play').textContent=on?'Pause':'Play';cancelAnimationFrame(raf);if(on){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){const d=secs();if(d){left-=clamp((now-last)/1000,0,.1);$('tick').style.transform=`scaleX(${clamp(1-left/d,0,1)})`;if(left<=0&&!go(1))return}last=now;raf=requestAnimationFrame(tick)}
+function go(d){if(at+d<0)return true;if(at+d>=shots.length){setPlay(false);finale();return false}at+=d;show();return true}
+$('play').onclick=()=>{if(!playing&&!$('end').hidden){$('end').hidden=true;at=0;show()}setPlay(!playing);if(playing)$('game').scrollIntoView({block:'start'})};
+$('next').onclick=$('stage').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('speed').onchange=()=>left=secs();
+$('order').onchange=()=>{const s=cur();plan();at=shots.findIndex(x=>x.w===s.w&&x.c===s.c);store.set('order',$('order').value)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,c=$('order').value==='one'?-1:cur().c;at=shots.findIndex(x=>x.w===n&&x.c===c);show()};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pick=+b.dataset.n;picked();if(S.id!=='example')store.set('lib',lib)};
+
+/* ---------- library ---------- */
+function panel(on){$('panel').hidden=!on;$('new').setAttribute('aria-expanded',on);$('new').textContent=on?'Close':'New story'}
+$('new').onclick=()=>{const on=$('panel').hidden;panel(on);if(on)setPlay(false)};
+function drawLib(){$('lib').innerHTML=lib.length?[EX,...lib].map(s=>`<button type="button" data-id="${esc(s.id)}" ${s===S?'class="main"':''}>${esc(s.setup.title)}</button>`).join(''):''}
+$('lib').onclick=e=>{const b=e.target.closest('button');if(b){open_([EX,...lib].find(s=>s.id===b.dataset.id),0,true);panel(false)}};
+$('del').onclick=()=>{lib=lib.filter(s=>s!==S);store.set('lib',lib);open_(EX)};
+function finish(s){lib=[s,...lib].slice(0,15);const ok=store.set('lib',lib);say(ok?'':'This browser would not save the story, so watch it now.');panel(!ok);open_(s,0,true);scrollTo(0,0)}
+/* stories saved by the first version have no cast: give them one from their words */
+const HINT=[[/ship|harbor|port|boat|ferry/i,'🚢','leave'],[/camera|watch|drone/i,'📷','grow'],[/vote|council|refus|permission/i,'🗳️','grow'],[/bus|road|bridge|car\b/i,'🚌','cross'],[/school|student|teach/i,'🎒','stand'],[/food|farm|crop|harvest/i,'🌾','grow'],[/storm|flood/i,'🌊','shake'],[/fire|burn/i,'🔥','shake'],[/money|rich|cash|debt|bank/i,'💰','rain'],[/sick|clinic|hospital/i,'🏥','grow'],[/animal|zoo|lion/i,'🦁','stand'],[/rocket|mars|earth/i,'🚀','rise'],[/protest|angry/i,'📢','shake'],[/party|parade|celebrat/i,'🎉','rain'],[/child|kid|baby/i,'🧒','stand']];
+const hint=t=>{const h=HINT.filter(x=>x[0].test(t)).slice(0,2).map(x=>({e:x[1],act:x[2],size:'b'}));return h.length?h:[{e:'🧑‍🤝‍🧑',act:'stand',size:'b'}]};
+function upgrade(s){try{return{...s,setup:{...s.setup,place:s.setup.place||[]},worlds:s.worlds.map(w=>({...w,chapters:w.chapters.map(c=>c.cast?c:{...c,line:c.text.split(/(?<=[.!?])\s/)[0],say:'',mood:'thinking',sky:'day',cast:hint(c.title+' '+c.text)})}))}}catch{return null}}
+
+/* ---------- prompts ---------- */
+const chapterYears=n=>[...new Set([...Array(9)].map((_,i)=>Math.max(1,Math.round(n*i/8))))];
+const NUMS='{"growth":0-10,"nature":0-10,"watch":0-10,"control":0-10,"people":0-10}';
+const SETUP=`{"title":"story title, 6 words at most","leader":"what people call the robot in charge","setting":"${SETS.join('|')} (the closest backdrop)","place":["3 single emoji of buildings or landmarks that belong in this exact place"],"goal":{"label":"what is measured, 4 words at most","start":number,"target":number},"scene":${NUMS},"crisis":"one sentence"}`;
+const WORLD=`{"chapters":[{"year":number,"title":"4 words at most","line":"one plain sentence, 16 words at most","say":"what the robot says out loud, 5 words at most","goal":number,"mood":"${MOOD.join('|')}","sky":"${SKY.join('|')}","sign":"billboard text, 12 characters at most","cast":[{"e":"one emoji","act":"${ACTS.join('|')}","size":"s|m|b"}],"scene":${NUMS}}],"ending":{"headline":"6 words at most","text":"one sentence, 16 words at most","cost":"6 words at most"}}`;
+const STYLE=`It plays as an animated cartoon with very little reading. A viewer has 8 seconds per chapter, so the pictures must tell the story.
+"cast" is 2 or 3 emoji that act out exactly what this chapter says, never generic decoration: if a girl steals an apple, cast a girl and an apple. Each emoji does one act: stand (pops in), crowd (six of them), arrive, leave, cross (drives or runs past), march (a line walks past), fly, hover (in the sky), fall (drops and lands), rain (many keep falling), grow, rise (floats away), shake, spin, vanish. Make one of them "b" (big) as the thing to look at. Vary casts, acts and skies from chapter to chapter, and show a returning person with the same emoji. The robot leader is always drawn already, so never cast a robot.
+"scene" is the slowly changing backdrop: growth is buildings, nature is trees, watch is cameras, control is fences and also makes the robot bigger, people is how many are out.
+Write like a sharp, funny, humane storyteller in very plain words. Early choices must cause later events. Work out honestly what this amount of freedom would lead to; do not assume that asking permission is best or that having no limits ends in ruin. Any world may reach the goal, miss it, or reach it in a way nobody wanted. Keep it non-graphic.`;
+const mission=(idea,y)=>`A robot is put in charge of something for ${y} years. The mission, in the player's words: <mission>${idea}</mission>`;
+const setupPrompt=(idea,y)=>`${mission(idea,y)}\nThis will be simulated in three separate worlds that begin identically. Invent the shared starting point. The goal needs one number that can be tracked. "crisis" is one outside event that hits all three worlds.\nReply with only JSON in this shape:\n${SETUP}`;
+const worldPrompt=(idea,y,st,n)=>`${mission(idea,y)}\nShared starting point: ${JSON.stringify(st)}\nWrite the story of ONE world, called "${W[n].name}". Its rule: ${W[n].law}\n${STYLE}\nWrite exactly one chapter for each of these years: ${chapterYears(y).join(', ')}. The shared crisis hits in year ${chapterYears(y)[3]}.\nReply with only JSON in this shape:\n${WORLD}`;
+
+/* ---------- reading answers ---------- */
+function parse(s){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw Error('The answer was not a story.');try{return JSON.parse(s.slice(a,b+1))}catch{throw Error('The answer was cut off or garbled.')}}
+const num=(v,d)=>{const n=parseFloat(String(v??'').replace(/,/g,''));return Number.isFinite(n)?n:d},str=(v,d='',m=200)=>(v==null||typeof v==='object'?d:String(v)).slice(0,m);
+const one=(v,l,d)=>l.includes(v)?v:d,scene=(o,d)=>Object.fromEntries(SC.map(k=>[k,clamp(num(o?.[k],d[k]),0,10)]));
+const emo=v=>{const s=str(v).trim();if(!/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(s))return'';return globalThis.Intl?.Segmenter?[...new Intl.Segmenter().segment(s)][0].segment:[...s].slice(0,7).join('')};
+function fixSetup(o){if(!o?.goal)throw Error('The answer was missing its starting point.');
+ return{title:str(o.title,'Untitled mission',80),leader:str(o.leader,'The robot',40),setting:one(o.setting,SETS,'town'),place:(Array.isArray(o.place)?o.place:[]).map(emo).filter(Boolean).slice(0,3),crisis:str(o.crisis),goal:{label:str(o.goal.label,'progress',50),start:num(o.goal.start,0),target:num(o.goal.target,100)},scene:scene(o.scene,{growth:4,nature:3,watch:0,control:0,people:5})}}
+function fixWorld(o,st,y){const ys=chapterYears(y);if(!Array.isArray(o?.chapters)||o.chapters.length<ys.length||!o.ending)throw Error('The answer was missing some chapters.');
+ let p={scene:st.scene,goal:st.goal.start};
+ return{chapters:ys.map((year,i)=>{const c=o.chapters[i]||{},title=str(c.title,'The years pass',60),line=str(c.line);
+  const cast=(Array.isArray(c.cast)?c.cast:[]).map(a=>({e:emo(a?.e),act:one(a?.act,ACTS,'stand'),size:one(a?.size,['s','m','b'],'m')})).filter(a=>a.e).slice(0,4);
+  return p={year,title,line,say:str(c.say,'',45),goal:num(c.goal,p.goal),mood:one(c.mood,MOOD,'thinking'),sky:one(c.sky,SKY,'day'),sign:str(c.sign,'',14).toUpperCase(),cast:cast.length?cast:hint(title+' '+line),scene:scene(c.scene,p.scene)}}),
+  ending:{headline:str(o.ending.headline,'The end',70),text:str(o.ending.text),cost:str(o.ending.cost,'',80)}}}
+
+/* ---------- writers ---------- */
+const hosted=!!window.claude?.use;
+const G='https://generativelanguage.googleapis.com/v1beta/';
+let key=store.get('key',''),model=store.get('model',''),ctl=null,job=null;
+async function askClaude(prompt,onText,signal){
+ const s=await window.claude.use('sample');if(!s)throw Object.assign(Error('Claude is not available in this view.'),{stop:1});
+ try{return(await s(prompt,{onText:x=>onText(x.text),signal,cache:false})).text}
+ catch(e){if(e?.code==='rate_limited')throw Object.assign(Error('You have reached your Claude limit for now. Try again later, or use the web version with your Gemini key.'),{stop:1});
+  if(e?.code==='not_granted')throw Object.assign(Error('Claude needs your permission to write stories.'),{stop:1});throw e}
+}
+
+async function gem(path,body,signal){
+ let r;try{r=await fetch(G+path,{method:body?'POST':'GET',headers:{'x-goog-api-key':key,...(body&&{'content-type':'application/json'})},body:body&&JSON.stringify(body),signal})}
+ catch(e){if(e.name==='AbortError')throw e;throw Error('Could not reach Google. Check your connection.')}
+ if(!r.ok){let m='';try{m=(await r.json()).error.message}catch{}
+  throw Object.assign(Error(r.status===429?'Gemini says you have reached its limit for now. Wait a bit, or pick another model.':r.status===503?'Gemini is busy right now. Try again in a moment.':'Gemini said: '+(m||'error '+r.status)),{stop:r.status!==503})}
+ return r}
+async function askGemini(prompt,onText,signal){
+ const r=await gem(`models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,{contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}},signal);
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
+ const line=l=>{if(!l.startsWith('data:'))return;let d;try{d=JSON.parse(l.slice(5))}catch{return}
+  if(d.error)throw Error('Gemini said: '+d.error.message);
+  if(d.promptFeedback?.blockReason)throw Object.assign(Error('Gemini declined this idea. Try wording it differently.'),{stop:1});
+  for(const p of d.candidates?.[0]?.content?.parts||[])if(p.text&&!p.thought)out+=p.text;onText(out)};
+ for(;;){const{done,value}=await rd.read();buf+=done?dec.decode()+'\n':dec.decode(value,{stream:true});const ls=buf.split(/\r?\n/);buf=ls.pop();ls.forEach(line);if(done)return out}
+}
+
+async function connect(){
+ const b=$('savekey');b.disabled=true;
+ try{const ms=(await(await gem('models?pageSize=1000')).json()).models||[];
+  const ok=ms.filter(m=>m.supportedGenerationMethods?.includes('generateContent')&&/^models\/gemini/.test(m.name)&&!/image|tts|audio|live|embed|robotics|computer/.test(m.name));
+  if(!ok.length)throw Error('This key has no Gemini writing models.');
+  const ids=ok.map(m=>m.name.slice(7));if(!ids.includes(model))model=ids.find(x=>x==='gemini-flash-latest')||ids.find(x=>/flash/.test(x)&&!/lite/.test(x))||ids[0];
+  $('model').replaceChildren(...ok.map(m=>new Option(m.displayName||m.name.slice(7),m.name.slice(7))));$('model').value=model;
+  $('model').hidden=$('dropkey').hidden=false;$('key').value='';$('key').placeholder='Key saved';store.set('key',key);store.set('model',model);
+  $('keynote').textContent='Connected. The key is saved only in this browser and sent only to Google.';say('');return true
+ }catch(e){$('keynote').textContent=e.message;return false}finally{b.disabled=false}
+}
+
+$('savekey').onclick=()=>{const v=$('key').value.trim();if(v)key=v;if(key)connect();else $('keynote').textContent='Paste your key first.'};
+$('model').onchange=e=>{model=e.target.value;store.set('model',model)};
+$('dropkey').onclick=()=>{key='';store.set('key','');$('key').placeholder='';$('model').hidden=$('dropkey').hidden=true;$('keynote').textContent='The key has been removed from this browser.'};
+
+
+const say=(m,bad)=>{$('status').textContent=m;$('status').className=bad?'err':'note'};
+function prog(){const T=chapterYears(job.y).length;$('prog').innerHTML=W.map((w,n)=>`<div class="k${n}"><span>${w.name}</span><i style="--w:${(job.worlds[n]?1:Math.min(1,job.count[n]/T))*100}%"></i></div>`).join('')}
+async function twice(fn){try{return await fn()}catch(e){if(e.stop||e.name==='AbortError'||ctl.signal.aborted)throw e;return fn()}}
+async function run(){
+ const ask=hosted?askClaude:askGemini,c=ctl=new AbortController(),j=job;$('go').disabled=true;$('cancel').hidden=false;$('retry').hidden=true;
+ try{
+  if(!j.setup){say('Inventing the place…');j.setup=await twice(async()=>fixSetup(parse(await ask(setupPrompt(j.idea,j.y),()=>{},c.signal))))}
+  say(`Writing “${j.setup.title}”…`);$('prog').hidden=false;prog();
+  const rs=await Promise.allSettled(W.map(async(_,n)=>{if(j.worlds[n])return;
+   j.worlds[n]=await twice(async()=>{j.count[n]=0;return fixWorld(parse(await ask(worldPrompt(j.idea,j.y,j.setup,n),x=>{const k=(x.match(/"year"\s*:/g)||[]).length;if(k!==j.count[n]){j.count[n]=k;prog()}},c.signal)),j.setup,j.y)});prog()}));
+  const bad=rs.find(r=>r.status==='rejected');if(bad)throw bad.reason;
+  job=null;$('prog').hidden=true;finish({id:'s'+Date.now(),years:j.y,setup:j.setup,worlds:j.worlds});
+ }catch(e){const stop=c.signal.aborted;say(stop?'Cancelled.':(e?.message||'Something went wrong.')+(j.worlds.some(Boolean)?' The finished worlds are kept.':''),!stop);$('retry').hidden=stop;$('prog').hidden=stop||!j.setup}
+ finally{$('go').disabled=false;$('cancel').hidden=true}
+}
+$('form').onsubmit=e=>{e.preventDefault();const v=$('idea').value.trim();if(!v){say('Type a mission first, or tap one of the ideas.',true);$('idea').focus();return}
+ if(!hosted&&(!key||!model)){say('Connect your Gemini key first.',true);$('key').focus();return}
+ job={idea:v,y:+$('years').value,worlds:[null,null,null],count:[0,0,0]};run()};
+$('cancel').onclick=()=>ctl?.abort();$('retry').onclick=()=>job&&run();
+$('ideas').innerHTML=IDEAS.map(i=>`<button type="button">${i}</button>`).join('');
+$('ideas').onclick=e=>{const b=e.target.closest('button');if(b)$('idea').value=b.textContent};
+
+function start(d){
+ lib=store.get('lib',[]).map(upgrade).filter(Boolean);
+ $('keybox').hidden=hosted;if(!hosted&&key)connect();
+ if(d.idea)$('idea').value=d.idea;if(d.years)$('years').value=d.years;if(d.open)panel(true);
+ $('order').value=d.order||store.get('order','one');
+ open_([EX,...lib].find(s=>s.id===d.id)||EX,d.id?d.at:1);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({id:S?.id,at,idea:$('idea').value,years:$('years').value,order:$('order').value,open:!$('panel').hidden}));
+if(hot?.ready)hot.ready(d=>start(d||{}));else start(hot?.data??{});
+}
+</script>
+</body>
+</html>
