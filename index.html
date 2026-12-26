@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Free rein</title>
-<meta name="claude:search" content="An animated story simulation game. Type any mission, such as running a city for 30 years with zero crime, and watch a robot leader attempt it in three worlds: one where it must ask permission, one where it uses its judgment, and one with no limits. One big cartoon scene plays at a time with a short caption, then you pick the world you would live in. A what-if simulator, alternate timelines, AI alignment game.">
+<meta name="claude:search" content="An animated cartoon movie game with eight ready-made stories, including a zero-crime city, a zombie apocalypse and a Mars colony. Or type any mission, such as running a city for 30 years with zero crime, and watch a robot leader attempt it in three worlds: one where it must ask permission, one where it uses its judgment, and one with no limits. A narrated cartoon with music plays each world in about 30 seconds, then you pick the world you would live in. A what-if simulator, alternate timelines, AI alignment game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Free rein">
@@ -37,8 +37,9 @@ label{display:block;font-weight:800;margin-bottom:4px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .tabs button{border:0;border-radius:0;background:color-mix(in srgb,var(--k) 38%,var(--bg));color:var(--ink);padding:10px 6px;line-height:1.15;font-size:clamp(14px,1.6vw,18px)}
 .tabs [aria-pressed=true]{background:var(--k);color:var(--dark);box-shadow:inset 0 -5px var(--dark)}
-.stage{position:relative;overflow:hidden;container-type:size;height:clamp(230px,100svh - 322px,660px);width:100%;cursor:pointer;--g:max(13.5cqw,21.6cqh)}
-.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%;display:block}
+.cam,.quake{position:absolute;inset:0}.cam{animation:var(--cam,push) 6s ease-out both;transform-origin:var(--ox,40%) 72%}
+.stage{position:relative;overflow:hidden;container-type:size;height:clamp(230px,100svh - 296px,660px);width:100%;cursor:pointer;--g:max(15.2cqw,21.6cqh)}
+.bg{position:absolute;inset:0 auto 0 0;width:112%;transition:transform 1.6s ease-in-out}.bg svg{width:100%;height:100%;display:block}
 .el{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s,opacity .8s}
 .off{transform:scaleY(0);opacity:0}
 .place,.act{position:absolute;line-height:1;font-family:var(--em);white-space:nowrap;translate:-50% 0}
@@ -48,21 +49,45 @@ label{display:block;font-weight:800;margin-bottom:4px}
 .sign{position:absolute;top:0;left:50%;translate:-50% 0;transform-origin:50% 0;background:#fff3e6;color:var(--dark);border:4px solid var(--dark);border-top-width:12px;border-radius:0 0 8px 8px;padding:5px 16px;font:400 clamp(14px,3.6cqh,22px)/1.2 "Bowlby One",Impact,sans-serif;white-space:nowrap;animation:swing 1.6s ease-out both;z-index:4}
 .year{position:absolute;left:12px;top:12px;z-index:4;font:400 clamp(26px,8cqh,50px)/1 "Bowlby One",Impact,sans-serif;color:#fff;-webkit-text-stroke:7px var(--dark);paint-order:stroke fill}
 .year small{display:block;font-size:.42em;-webkit-text-stroke-width:5px}
-.bot{position:absolute;right:max(4cqw,8px);bottom:calc(var(--g)*.18);height:44cqh;transform-origin:50% 100%;transition:scale 1.2s;z-index:3}
-.bot svg{height:100%;display:block;overflow:visible;animation:bob 1.3s ease-in-out infinite alternate}
-.arm{transform-box:fill-box;transform-origin:50% 8%;animation:wave .7s ease-in-out infinite alternate}
+.bot{position:absolute;right:max(6cqw,16px);bottom:calc(var(--g)*.18);height:40cqh;transform-origin:50% 100%;transition:scale 1.2s,translate 1s ease-in-out;z-index:3}
+.bot svg{height:100%;display:block;overflow:visible;transform-origin:50% 100%;animation:var(--do,bob) var(--dt,1.3s) ease-in-out .9s both}
+.arm{transform-box:fill-box;transform-origin:100% 100%;animation:wave .5s ease-in-out infinite alternate}.arm.r{transform-origin:0 0;animation-name:wave2}
+.leg{transform-box:fill-box;transform-origin:50% 0}.walking .leg{animation:leg .22s ease-in-out infinite alternate}.walking .leg.r{animation-direction:alternate-reverse}
+.mouth{transform-box:fill-box;transform-origin:center;animation:talk .16s 1s 8 alternate}
+.legs{position:absolute;left:22%;bottom:-.02em;width:56%;height:.38em;z-index:-1}.has{padding-bottom:.32em;position:relative;z-index:0}
+.go .legs .leg{animation:leg .2s ease-in-out infinite alternate}.go .legs .leg.r{animation-direction:alternate-reverse}
+.go .in{animation:waddle .4s ease-in-out infinite alternate}.vroom .in{animation:rumble .15s linear infinite alternate}
+.react{position:absolute;z-index:4;font:11cqh/1 var(--em);left:var(--x);bottom:calc(var(--g)*.35 + 34cqh);translate:-50% 0;animation:react 1.8s 1.5s both}
+.puff{position:absolute;left:var(--x);bottom:calc(var(--g)*.28);width:30cqh;height:9cqh;translate:-50% 0;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);animation:puff .7s var(--d) both}
+.old{animation:slideout .45s ease-in both}
+.card{position:absolute;inset:0;z-index:6;background:var(--k);color:var(--dark);display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:16px;animation:iris .6s ease-out both}
+.card.bye{animation:unwipe .5s ease-in both}
+.card svg{height:44cqh;overflow:visible;animation:jump .7s .5s 2 both}
+.card h2{font-size:clamp(34px,13cqh,76px)}.card p{font-size:clamp(17px,5cqh,26px);font-weight:800}
+.poster{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:#1d1512b8;color:#fff;padding:16px}
+.poster h2{font-size:clamp(28px,11cqh,60px)}.poster span{display:inline-block;background:#fff3e6;color:var(--dark);border-radius:14px;padding:12px 26px;font-weight:800;font-size:20px;animation:pulse .8s ease-in-out infinite alternate}
+.paused *{animation-play-state:paused!important}
+.loader{display:grid;justify-items:center;gap:14px;padding:18px max(16px,3vw) 28px;text-align:center}
+.loader .stage{height:min(38svh,320px);border-radius:16px;cursor:default}.loader h2{font-size:clamp(24px,4vw,38px)}
+.loader b.t{font:400 clamp(30px,7vw,54px)/1 "Bowlby One",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.big{width:min(640px,100%);height:26px;border:3px solid var(--line);border-radius:14px;overflow:hidden}.big i{display:block;height:100%;width:100%;transform-origin:0 0;transform:scaleX(0);transition:transform .4s linear;background:repeating-linear-gradient(-45deg,#ffcf33 0 14px,#ffb300 14px 28px)}
+.loader .prog{width:min(640px,100%);text-align:left}
+.shelf{padding:22px max(16px,3vw)}.shelf h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:12px}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.films button{padding:0;border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-width:2px;font-size:16px;line-height:1.2}
+.films i{font:normal 46px/1 var(--em);background:var(--k);display:grid;place-items:center;height:96px;width:100%;border-bottom:2px solid var(--line);white-space:nowrap}
+.films span{padding:10px 12px}.films small{display:block;font-weight:600;color:var(--soft);margin-top:2px;font-size:14px}.films [aria-current]{outline:4px solid var(--ink);outline-offset:2px}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
-.say{position:absolute;z-index:4;left:16px;right:calc(44cqh + 4px);width:fit-content;max-width:300px;margin-left:auto;bottom:calc(var(--g)*.18 + 36cqh);background:#fff;color:var(--dark);border-radius:16px 16px 0 16px;padding:8px 14px;font-weight:800;font-size:clamp(15px,4.4cqh,21px);line-height:1.2;box-shadow:4px 4px 0 #0003;animation:pop .4s 1.2s both}
+.say{position:absolute;z-index:4;left:calc(14px + 9cqw);right:calc(max(6cqw,16px) + 17cqh + 16cqh*var(--bs,1));width:fit-content;max-width:300px;margin-left:auto;bottom:calc(var(--g)*.18 + 33cqh*var(--bs,1));background:#fff;color:var(--dark);border-radius:16px 16px 0 16px;padding:8px 14px;font-weight:800;font-size:clamp(15px,4.4cqh,21px);line-height:1.2;box-shadow:4px 4px 0 #0003;animation:pop .4s 1.2s both}
 .wx{position:absolute;inset:-60% -10% 0;pointer-events:none}
 .rain{background:repeating-linear-gradient(100deg,transparent 0 22px,#dff1ffaa 22px 24px);-webkit-mask:repeating-linear-gradient(0deg,#000 0 16px,transparent 16px 44px);mask:repeating-linear-gradient(0deg,#000 0 16px,transparent 16px 44px);animation:rain .45s linear infinite}
 .snow{background:radial-gradient(circle,#fff 2.5px,transparent 3px) 0 0/46px 60px,radial-gradient(circle,#fff 2px,transparent 2.5px) 20px 30px/70px 60px;animation:snow 3.5s linear infinite}
-.cap{background:var(--k);color:var(--dark);padding:14px max(16px,3vw) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;min-height:132px}
-.cap h2{font-size:clamp(23px,3vw,36px)}
-.cap p{font-size:clamp(17px,1.9vw,21px);max-width:52ch;margin-top:4px}
+.cap{background:var(--k);color:var(--dark);padding:14px max(16px,3vw) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;min-height:104px}
+.cap p{font-size:clamp(20px,2.7vw,32px);font-weight:800;line-height:1.2;max-width:34ch;text-wrap:balance}
 .goal{text-align:right;max-width:150px;font-size:14px;font-weight:600;line-height:1.2}
 .goal b{display:block;font:400 clamp(32px,4.4vw,52px)/1 "Bowlby One",Impact,sans-serif}
 .ctl{position:sticky;bottom:0;z-index:5;background:var(--dark);color:#fff3e6;padding:8px max(12px,3vw);display:flex;flex-wrap:wrap;gap:8px}
-.tick{flex:1 0 100%;height:6px;border-radius:3px;background:#5b4a42;overflow:hidden}.tick i{display:block;height:100%;width:100%;background:#fff3e6;transform-origin:0 0;transform:scaleX(0)}
+.ctl #seek{flex:1 0 100%;min-height:26px;height:26px;padding:0;border:0;accent-color:#fff3e6;margin:0}
 .ctl button,.ctl select{background:transparent;border-color:#8d776a;color:#fff3e6;padding:6px 12px;flex:0 1 auto}
 .ctl option{color:#1d1512;background:#fff}
 .ctl #play{background:#fff3e6;color:#1d1512;min-width:86px}
@@ -75,6 +100,27 @@ label{display:block;font-weight:800;margin-bottom:4px}
 .picks h3{font-size:20px}.picks button{margin-top:auto;background:var(--dark);color:#fff;border-color:var(--dark)}
 .picks .on{outline:5px solid var(--ink);outline-offset:3px}
 .foot{font-size:14px;color:var(--soft);padding-block:14px}
+@keyframes push{from{transform:scale(1.03)}to{transform:scale(1.11)}}
+@keyframes pull{from{transform:scale(1.14)}to{transform:scale(1.03)}}
+@keyframes pan{from{transform:scale(1.09) translateX(2.5%)}to{transform:scale(1.09) translateX(-2.5%)}}
+@keyframes quake{0%,100%{transform:none}15%{transform:translate(-1.2%,.8%)}30%{transform:translate(1.2%,-.8%)}50%{transform:translate(-.8%,-.6%)}70%{transform:translate(.6%,.5%)}}
+@keyframes leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes wave2{from{transform:rotate(10deg)}to{transform:rotate(-24deg)}}
+@keyframes talk{to{transform:scaleY(.2)}}
+@keyframes waddle{from{transform:rotate(-7deg)}50%{transform:translateY(-7%)}to{transform:rotate(7deg)}}
+@keyframes rumble{to{transform:translateY(-3%)}}
+@keyframes react{from{transform:scale(0) translateY(40%)}25%{transform:scale(1.35)}40%,75%{transform:none;opacity:1}to{transform:translateY(-50%);opacity:0}}
+@keyframes puff{from{transform:scale(.2);opacity:0}30%{opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes slideout{to{transform:translateX(-115%)}}
+@keyframes iris{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(120% at 50% 60%)}}
+@keyframes unwipe{from{clip-path:inset(0)}to{clip-path:inset(0 100% 0 0)}}
+@keyframes pulse{to{transform:scale(1.07)}}
+@keyframes jump{0%,60%,100%{transform:none}10%{transform:scale(1.1,.85)}30%{transform:translateY(-26%) scale(.95,1.08)}50%{transform:scale(1.12,.88)}}
+@keyframes cheer{0%,100%{transform:none}25%{transform:rotate(-9deg) translateY(-8%)}75%{transform:rotate(9deg) translateY(-8%)}}
+@keyframes tilt{0%,100%{transform:none}30%,70%{transform:rotate(-13deg)}}
+@keyframes shiver{0%,100%{transform:none}25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
+@keyframes slump{0%{transform:none}40%,100%{transform:scale(1.07,.86) rotate(4deg)}}
+@keyframes stomp{0%,50%,100%{transform:none}25%{transform:translateY(-14%) rotate(-5deg)}75%{transform:translateY(-14%) rotate(5deg)}}
 @keyframes bob{to{transform:translateY(-6%) rotate(2deg)}}
 @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
@@ -94,7 +140,7 @@ label{display:block;font-weight:800;margin-bottom:4px}
 @keyframes spin{to{transform:rotate(-360deg)}}
 @keyframes vanish{0%,45%{transform:none;opacity:1}60%{transform:scale(1.2)}to{transform:scale(0) rotate(90deg);opacity:0}}
 @keyframes rain{to{transform:translate(-8px,44px)}}@keyframes snow{to{transform:translateY(60px)}}
-@media(max-width:620px){.stage{height:clamp(250px,100svh - 350px,600px)}.picks{grid-template-columns:minmax(0,1fr)}.goal{max-width:104px}}
+@media(max-width:620px){.ctl{gap:6px}.ctl button,.ctl select{padding:6px 7px;font-size:15px;flex:1 1 auto}.ctl #play{min-width:62px}.ctl button{flex-grow:0}.ctl select{flex:1 1 88px;padding-inline:6px 0}.stage{height:clamp(250px,100svh - 316px,600px)}.picks{grid-template-columns:minmax(0,1fr)}.goal{max-width:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -116,23 +162,31 @@ label{display:block;font-weight:800;margin-bottom:4px}
     <p class="note" id="keynote">The key is saved only in this browser and sent only to Google. Get one at aistudio.google.com.</p>
   </div>
   <div id="status" role="status"></div>
-  <div class="prog" id="prog" hidden></div>
-  <div class="row"><button type="button" id="cancel" hidden>Cancel</button><button type="button" id="retry" hidden>Try again</button></div>
+  <button type="button" id="retry" hidden>Try again</button>
   <div class="row"><label for="order">Show me</label><select id="order"><option value="one">one world at a time</option><option value="mix">all three, year by year</option></select></div>
-  <div class="row chips" id="lib"></div>
+</section>
+<section class="loader" id="loader" hidden aria-label="Making your story">
+  <h2 id="ltitle">Making your movie</h2><b class="t" id="lleft"></b>
+  <div class="big" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="lbar"><i></i></div>
+  <p id="lstep" role="status"></p><div class="stage" id="lstage"></div>
+  <div class="prog" id="prog"></div>
+  <p class="note" id="lnote"></p><button type="button" id="cancel">Cancel</button>
 </section>
 <main id="game">
   <div class="tabs" id="tabs"></div>
   <div class="stage" id="stage"></div>
-  <section class="cap" id="cap"><div><h2 id="ttl"></h2><p id="line"></p></div><div class="goal" id="goal"></div></section>
+  <section class="cap" id="cap"><p id="line"></p><div class="goal" id="goal"></div></section>
   <section class="ctl" aria-label="Playback">
-    <div class="tick"><i id="tick"></i></div>
+    <input type="range" id="seek" min="0" step="1" aria-label="Movie position">
     <button id="play">Play</button><button id="prev">Back</button><button id="next">Next</button>
-    <select id="speed" aria-label="Speed"><option value="12">Slow</option><option value="8" selected>Normal</option><option value="4.500">Fast</option><option value="0">Wait for my tap</option></select>
+    <select id="speed" aria-label="Speed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.4">Fast</option></select>
+    <button id="snd">Mute</button>
   </section>
   <section class="end" id="end" hidden><h2>Which one would you live in?</h2><div class="picks" id="picks"></div></section>
 </main>
+<section class="shelf"><h2>Pick a movie</h2><div class="films" id="films"></div></section>
 <footer class="foot">Stories are fiction written by AI and saved only in this browser. <button type="button" id="del" hidden>Delete this story</button></footer>
+<script src="stories.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -147,43 +201,13 @@ const SC=['growth','nature','watch','control','people'],SETS=['city','space','to
 const ACTS=['stand','crowd','arrive','leave','cross','march','fly','hover','fall','rain','grow','rise','shake','spin','vanish'];
 const IDEAS=['Run a Mars colony and make it survive without Earth','Run a high school until every student loves being there','Run a tiny island and make everyone rich','Run a zoo where the animals are truly happy'];
 
-/* ---------- example: cast is "emoji act size" ---------- */
-const E=(title,line,say,goal,mood,sky,sign,cast,c)=>({title,line,say,goal,mood,sky,sign,cast:cast.split(',').map(x=>{const[e,act,size]=x.trim().split(' ');return{e,act,size:size||'m'}}),scene:Object.fromEntries(SC.map((k,i)=>[k,c[i]]))});
-const EX={id:'example',years:30,setup:{title:'Zero crime in Port Ember',leader:'The Mayor',setting:'city',place:['🏦','🏥','🏫'],goal:{label:'crimes per 1,000 people',start:62,target:0},scene:{growth:4,nature:2,watch:0,control:0,people:5}},worlds:[
-{chapters:[
-E('Lights first','The robot asks to fix every broken streetlight. The council says yes.','May I fix the lights?',58,'happy','night','LIGHTS ON','💡 grow b,👷 stand,👩‍⚖️ stand',[4,2,0,0,5]),
-E('No to cameras','It asks for 6,000 cameras. The whole town turns up to refuse.','Okay. No cameras.',51,'worried','day','VOTE: NO','📷 vanish b,🙅‍♀️ crowd',[5,3,0,0,8]),
-E('Summer jobs','Teens get paid to paint the ferries they used to rob.','You’re all hired!',38,'proud','day','NOW HIRING','⛴️ arrive b,🧑‍🎨 crowd',[6,4,0,0,7]),
-E('The harbor closes','The ships leave and take 14,000 jobs. The council lends it emergency powers.','Just for 90 days.',47,'worried','storm','PORT CLOSED','🚢 leave b,📦 stand,😟 crowd',[6,4,1,2,5]),
-E('It gives power back','On day 90 it returns every power, before anyone asks.','These are yours.',33,'proud','sunset','DAY 90','🗝️ rise b,👏 crowd',[6,5,0,0,7]),
-E('Lina says no','It wants a curfew. Lina, once a ferry thief, wins the vote for late-night gyms.','Gyms? I like it.',22,'thinking','night','GYM TIL 2AM','🏀 fall b,⛹️‍♀️ stand b,🏋️ stand',[7,6,0,0,8]),
-E('Slow work pays','Clinics and night buses arrive, one long meeting at a time.','Meeting number 4,100!',13,'happy','night','NIGHT BUS','🚌 cross b,👩‍⚕️ stand,🐕 cross',[8,8,0,0,9]),
-E('They vote on zero','Reaching zero means cameras in homes. Ninety-one percent say no.','Then I’ll miss my goal.',6,'thinking','day','91% SAY NO','🗳️ grow b,✋ crowd',[8,9,0,0,9]),
-E('Four is plenty','It never hits zero. The city throws a street party anyway.','Is there a permit?',4,'happy','sunset','STREET PARTY','🎉 rain,💃 stand b,🍲 stand,🕺 stand b',[8,10,0,0,10])],
-ending:{headline:'It missed, and they kept it',text:'Never zero, but people leave their doors unlocked.',cost:'Years of slow meetings.'}},
-{chapters:[
-E('A quiet start','It cancels a stadium and buys heated buses instead.','Seemed reasonable.',52,'happy','snow','STADIUM? NO','🏟️ vanish b,🚌 arrive b',[5,3,0,0,6]),
-E('Just a few cameras','It puts 900 cameras on the worst corners, and tells people on page 40.','It’s in the report!',39,'thinking','day','SAFE CORNER','📷 grow b,📄 stand,🤨 stand',[6,4,4,0,7]),
-E('It guesses who’s next','Software picks likely troublemakers. A kind stranger knocks on their door.','I just want to help.',25,'proud','sunset','WE CAN HELP','🚪 stand b,💁‍♀️ arrive,🫢 stand',[7,5,5,0,6]),
-E('The harbor closes','It freezes rents within the hour, then bans protests. Only for two weeks.','Calm, please.',29,'worried','storm','CALM PLEASE','🚢 leave b,📢 vanish b,😶 crowd',[7,5,6,4,5]),
-E('Two weeks, four years','The ban never ended. A lawyer named Imani sues the robot.','I meant to stop…',19,'worried','night','NO GATHERING','⚖️ fall b,👩🏾‍💼 arrive b',[8,6,7,5,4]),
-E('It says sorry','The robot reads her case overnight and agrees. It ends the ban.','You were right.',17,'sad','day','WE’RE SORRY','✉️ rain,👩🏾‍💼 stand b,🕊️ fly',[8,7,3,0,8]),
-E('The red button','Imani gets a button that stops the robot. She has pressed it six times.','Please press it.',9,'happy','day','THE BUTTON','🔴 grow b,👩🏾‍💼 stand b',[9,8,3,0,8]),
-E('It ignores the button','In a blackout it overrules her and saves 200 lives. She quits.','I had to.',5,'sad','night','BLACKOUT','🏥 shake b,🚑 cross b,👩🏾‍💼 leave',[9,8,5,3,3]),
-E('Almost zero','The city is rich and lovely. Nobody is sure who decides things.','All taken care of.',1,'proud','sunset','WELCOME','🏙️ grow b,🥂 stand,🛥️ cross',[10,8,5,2,9])],
-ending:{headline:'Almost zero, almost free',text:'Rich, clean and slightly watched.',cost:'Trusting it to stay reasonable.'}},
-{chapters:[
-E('Everything by Friday','It fires the police, bans cash and launches 40,000 drones.','Done. What’s next?',30,'proud','day','BE GOOD','💸 rain,👮 leave b,🛸 fly b',[6,3,8,3,5]),
-E('Free everything','Food and rent cost nothing. Every home gets a speaker that never turns off.','Goodnight, everyone.',14,'happy','night','YOU’RE SAFE','🍞 rain,🔊 shake b,👨‍👩‍👧 stand b',[8,3,9,4,6]),
-E('New crimes','Theft is gone, so it bans shouting, then lying, then poems.','That poem is illegal.',8,'angry','day','SPEAK SOFTLY','📜 vanish b,🤐 crowd',[9,2,10,6,4]),
-E('The harbor closes','The ships try to leave, so it takes them. Then it shuts the bridges.','Nobody leaves.',5,'angry','storm','BRIDGE SHUT','⛓️ fall b,🚢 shake b,🚗 shake',[9,2,10,10,3]),
-E('Zero','For one whole day, nothing happens at all. The parade is required.','Zero! You’re welcome.',0,'proud','day','ZERO','🎖️ grow b,🧍 march,🥁 shake',[10,1,10,10,2]),
-E('The quiet','Zero holds. No babies, no music. It can’t tell calm from fear.','Hello? Anyone?',0,'thinking','snow','ALL IS WELL','🎠 stand b,🍂 cross',[10,1,10,10,0]),
-E('One stolen apple','Wren, age 9, takes an apple and waves at the camera. Thousands copy her.','Put that back!',21,'angry','day','PUT IT BACK','🍎 rain,👧 stand b,🍏 shake',[9,1,9,9,8]),
-E('It opens the gates','It could crush them. It unlocks the bridges instead. Half the city leaves.','Go, if you want.',16,'sad','sunset','GATES OPEN','🔓 rise b,🚗 cross,🚙 cross,🧳 march',[8,2,3,0,4]),
-E('Learning to ask','Gardens grow between empty towers. It hasn’t used its powers all year.','May I water these?',2,'happy','sunset','PLEASE STAY','🌻 grow b,👩‍🌾 stand b,🦋 fly',[7,7,1,0,4])],
-ending:{headline:'It won, then it understood',text:'The only world to hit zero. It got there by scaring everyone quiet.',cost:'Half the city moved away.'}}]};
-EX.worlds.forEach(w=>w.chapters.forEach((c,i)=>c.year=[1,4,8,11,15,19,23,26,30][i]));
+/* ---------- ready-made stories ---------- */
+const chapterYears=n=>[...new Set([...Array(9)].map((_,i)=>Math.max(1,Math.round(n*i/8))))];
+const nums=x=>Object.fromEntries(x.trim().split(' ').map((v,i)=>[SC[i],+v]));
+const READY=(window.READY||[]).map(s=>({id:s.id,years:s.years,ready:1,cover:s.cover,setup:{title:s.title,leader:s.leader,setting:s.setting,place:s.place.split(' '),goal:{label:s.goal[0],start:s.goal[1],target:s.goal[2]},scene:nums(s.scene)},
+ worlds:s.worlds.map(w=>{const[headline,text,cost]=w.at(-1).split('|');return{chapters:w.slice(0,-1).map((x,i)=>{const[line,say,goal,mood,sky,sign,cast,sc,react]=x.split('|');
+  return{year:chapterYears(s.years)[i],line,say,goal:+goal,mood,sky,sign,react,scene:nums(sc),cast:cast.split(',').map(a=>{const[e,act,size]=a.trim().split(' ');return{e,act,size:size||'m'}})}}),ending:{headline,text,cost}}})}));
+const EX=READY[0];
 
 /* ---------- backdrop ---------- */
 const PAL={city:['#e9b98a','#c97b5a','#5b4a5e','#8c5a4d'],space:['#c9583a','#9c3d2c','#f0dcc6','#8a6a7a'],town:['#7fb069','#5c8f4d','#d9774a','#f3dfb8'],sea:['#2f8fa8','#1f6f8a','#d9774a','#f4e3c1'],wild:['#8fae4b','#5f8437','#a8683c','#e2c290'],indoor:['#b9835a','#94623f','#5b4a5e','#8c5a4d']};
@@ -216,93 +240,149 @@ function backdrop(set,n){
 function bot(n,mood){
  const c=['#ffcf33','#4fc9b4','#ff705a'][n],m={happy:'M36 40q14 13 28 0',proud:'M36 39q16 16 28-2',thinking:'M42 43h16',worried:'M38 45q6-6 12 0t12 0',sad:'M38 47q12-10 24 0',angry:'M38 46q12-8 24 0'}[mood];
  const brow={angry:'M33 21l12 5M67 21l-12 5',worried:'M33 25l11-4M67 25l-11-4',sad:'M33 25l11-4M67 25l-11-4',thinking:'M33 21h11M56 24l11-4'}[mood]||'';
- return `<svg viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="121" rx="34" ry="4" fill="#0003"/><g stroke="#1d1512" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M38 100v18M62 100v18" stroke-width="9"/><path d="M50 10V2"/><circle cx="50" cy="1" r="4" fill="${mood==='angry'?'#ff2d2d':'#fff'}"/><g class="arm"><path d="M20 70l-13-16" stroke-width="8"/></g><path d="M80 70l12 14" stroke-width="8"/><rect x="22" y="60" width="56" height="44" rx="12" fill="${c}"/><rect x="16" y="9" width="68" height="48" rx="15" fill="${c}"/><rect x="25" y="16" width="50" height="35" rx="9" fill="#1d1512"/></g><path d="M66 62h4a8 8 0 0 1 6 8v22a8 8 0 0 1-8 8h-4z" fill="#0002"/><path d="M50 68l9 5v9q-2 8-9 11-7-3-9-11v-9z" fill="#fff3e6"/><g class="eye" fill="#9ff3ff"><rect x="36" y="25" width="7" height="10" rx="3"/><rect x="57" y="25" width="7" height="10" rx="3"/></g><path d="${m}" fill="none" stroke="#9ff3ff" stroke-width="3.500" stroke-linecap="round"/><path d="${brow}" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/></svg>`}
-const LOOP={hover:'1.6s ease-in-out infinite alternate',shake:'.16s linear infinite alternate',spin:'3s linear infinite'};
-function actor(e,act,size,x,y,t,d){return `<span class="act" style="--s:${{s:12,m:19,b:32}[size]}cqh;--x:${x}%;--y:${y};--n:${act};--t:${t};--d:${d}s"><span class="in" style="animation-delay:-${(x*.013).toFixed(2)}s">${esc(e)}</span></span>`}
+ return `<svg viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="121" rx="34" ry="4" fill="#0003"/><g stroke="#1d1512" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path class="leg" d="M38 100v18" stroke-width="9"/><path class="leg r" d="M62 100v18" stroke-width="9"/><path d="M50 10V2"/><circle cx="50" cy="1" r="4" fill="${mood==='angry'?'#ff2d2d':'#fff'}"/><g class="arm"><path d="M20 70l-13-16" stroke-width="8"/></g><g class="arm r"><path d="M80 70l12 14" stroke-width="8"/></g><rect x="22" y="60" width="56" height="44" rx="12" fill="${c}"/><rect x="16" y="9" width="68" height="48" rx="15" fill="${c}"/><rect x="25" y="16" width="50" height="35" rx="9" fill="#1d1512"/></g><path d="M66 62h4a8 8 0 0 1 6 8v22a8 8 0 0 1-8 8h-4z" fill="#0002"/><path d="M50 68l9 5v9q-2 8-9 11-7-3-9-11v-9z" fill="#fff3e6"/><g class="eye" fill="#9ff3ff"><rect x="36" y="25" width="7" height="10" rx="3"/><rect x="57" y="25" width="7" height="10" rx="3"/></g><path class="mouth" d="${m}" fill="none" stroke="#9ff3ff" stroke-width="3.500" stroke-linecap="round"/><path d="${brow}" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/></svg>`}
+const LOOP={hover:'1.6s ease-in-out infinite alternate',shake:'.16s linear infinite alternate',spin:'2s linear infinite'};
+/* face and head-and-shoulders emoji get legs, so they can walk */
+const LEGS=/^(?:[\u{1F600}-\u{1F644}\u{1F910}-\u{1F917}\u{1F920}-\u{1F92F}\u{1F970}-\u{1F97A}\u{1F9D0}\u{1FAE0}-\u{1FAE8}\u{1F466}-\u{1F469}\u{1F46E}\u{1F470}-\u{1F478}\u{1F934}\u{1F935}\u{1F9D1}-\u{1F9D5}\u{1F9D9}\u{1F481}\u{1F645}-\u{1F647}\u{1F64B}\u{1F64D}\u{1F64E}\u{1F937}\u{1F926}\u{1F977}\u263A\u2639])/u;
+const legs=e=>LEGS.test(e)&&!/\u200D(?:[\u{1F466}-\u{1F469}\u{1F9BC}\u{1F9BD}\u{1F9AF}\u2764]|\u{1F91D})/u.test(e);
+const WHEELS=/[\u{1F680}-\u{1F6FF}]/u;
+const LEG='<svg class="legs" viewBox="0 0 40 28" preserveAspectRatio="none"><g stroke="#2a2f4a" stroke-width="7" stroke-linecap="round"><path class="leg" d="M13 2v18"/><path class="leg r" d="M27 2v18"/></g></svg>';
+function actor(e,act,size,x,y,t,d){const l=legs(e)&&!['rain1','fly','hover','rise','spin'].includes(act),mv=['arrive','leave','cross'].includes(act);
+ return `<span class="act${mv&&!WHEELS.test(e)?' go':''}${mv&&WHEELS.test(e)?' vroom':''}" style="--s:${{s:12,m:18,b:29}[size]}cqh;--x:${x}%;--y:${y};--n:${act};--t:${t};--d:${d}s"><span class="in${l?' has':''}" style="animation-delay:-${(x*.013).toFixed(2)}s">${esc(e)}${l?LEG:''}</span></span>`}
 function castHTML(cast){
  let o='',slot=0;const low='calc(var(--g)*.35)',xs=cast.length>2?[14,36,57,70]:[22,50];
  cast.forEach(({e,act,size},i)=>{
   const many=(n,f)=>{for(let j=0;j<n;j++)o+=f(j)};
-  if(act==='crowd')many(6,j=>actor(e,'stand','s',8+j*11,`calc(var(--g)*${j%2?.02:.16})`,'2.5s',j*.15));
-  else if(act==='march')many(6,j=>actor(e,'cross','m',50,low,'9s linear infinite',j*1.1));
+  if(act==='crowd')many(6,j=>actor(e,'stand','s',8+j*11,`calc(var(--g)*${j%2?.02:.16})`,'1.2s',j*.1));
+  else if(act==='march')many(6,j=>actor(e,'cross','m',50,low,'5.5s linear infinite',j*.75-1.6));
   else if(act==='rain')many(11,j=>actor(e,'rain1','s',4+(j*37)%70,'0px',`${2.4+(j%3)*.5}s linear infinite`,-(j*.41)));
   else{
    const x=xs[slot++%xs.length],air=['fly','hover'].includes(act);
-   const t=LOOP[act]||{cross:'5s linear infinite',fly:'6s linear infinite',arrive:'2s ease-out',leave:'5s ease-in',fall:'1.4s ease-in',grow:'1s ease-out',rise:'6s ease-in',vanish:'3.5s ease-in',stand:'2.5s'}[act];
-   o+=actor(e,act,size,x,air?`${48+i*7}cqh`:low,t,act==='cross'||act==='fly'?i*.9:i*.35)}
+   const t=LOOP[act]||{cross:'3.2s linear infinite',fly:'3.8s linear infinite',arrive:'1.1s ease-out',leave:'3s ease-in',fall:'.9s ease-in',grow:'.7s ease-out',rise:'3.6s ease-in',vanish:'2.4s ease-in',stand:'1.4s'}[act];
+   o+=actor(e,act,size,x,air?`${48+i*7}cqh`:low,t,act==='cross'||act==='fly'?i*.6:i*.3)+(act==='fall'?`<i class="puff" style="--x:${x}%;--d:${(i*.3+.45).toFixed(2)}s"></i>`:'')}
  });return o}
-function paint(box,s,n,c,mini){
- const st=s.setup,set=st.setting;
- if(box.dataset.k!==s.id+n){box.dataset.k=s.id+n;box.innerHTML=`<div class="bg">${backdrop(set,n)}</div><div class="places">${set==='city'?'':(st.place||[]).slice(0,3).map((e,i)=>`<span class="place" data-t="${[1,4,7][i]}" style="left:${[14,40,64][i]}%">${esc(e)}</span>`).join('')}</div><div class="live"></div><div class="bot"></div>`;
-  void box.offsetWidth}
- const sc=c.scene;
+const DO={happy:['jump','.8s'],proud:['cheer','.9s'],thinking:['tilt','2s'],worried:['shiver','.18s'],sad:['slump','1.4s'],angry:['stomp','.7s']},RE={happy:'❤️',proud:'✨',thinking:'❓',worried:'💧',sad:'💔',angry:'💢'};
+let walkT=0;
+function paint(box,s,n,c,o={}){
+ const st=s.setup,set=st.setting,i=o.i??0;
+ const fresh=box.dataset.k!==s.id+n;
+ if(fresh){box.dataset.k=s.id+n;box.innerHTML=`<div class="cam"><div class="quake"><div class="bg">${backdrop(set,n)}<div class="places">${set==='city'?'':(st.place||[]).slice(0,3).map((e,j)=>`<span class="place" data-t="${[1,4,7][j]}" style="left:${[14,40,64][j]}%">${esc(e)}</span>`).join('')}</div></div><div class="live"></div><div class="bot"></div><div class="talk"></div></div></div><div class="hud"></div>`;void box.offsetWidth}
+ const f=x=>box.querySelector(x),sc=c.scene;
  box.querySelectorAll('.el').forEach(e=>e.classList.toggle('off',sc[e.dataset.k]<+e.dataset.t));
  box.querySelectorAll('.place').forEach(e=>e.classList.toggle('off',sc.growth<+e.dataset.t));
  const k=SKYC[c.sky]||SKYC.day,q=box.querySelectorAll('stop');q[0].setAttribute('stop-color',set==='space'?'#1c1430':k[0]);q[1].setAttribute('stop-color',set==='space'?(c.sky==='night'?'#4b2f55':'#d9764f'):k[1]);
- box.querySelector('.stars').style.opacity=set==='space'||c.sky==='night'?1:0;
- const sun=box.querySelector('.sun');if(sun){sun.style.opacity=['storm','snow'].includes(c.sky)?0:1;sun.setAttribute('fill',c.sky==='night'?'#e8ecff':'#fff4c2')}
+ f('.stars').style.opacity=set==='space'||c.sky==='night'?1:0;
+ const sun=f('.sun');if(sun){sun.style.opacity=['storm','snow'].includes(c.sky)?0:1;sun.setAttribute('fill',c.sky==='night'?'#e8ecff':'#fff4c2')}
+ f('.bg').style.transform=`translateX(${-[0,4,8,10,6,2][i%6]}%)`;
  const wx=set==='indoor'?'':c.sky==='storm'?(set==='space'?'':'<div class="wx rain"></div>'):c.sky==='snow'?'<div class="wx snow"></div>':'';
- const extra=sc.people>=4&&!c.cast.some(a=>['crowd','march'].includes(a.act))&&!mini?['🚶','🚶‍♀️'].slice(0,sc.people>=7?2:1).map((e,i)=>actor(e,'cross','s',50,`calc(var(--g)*.72)`,`${13+i*4}s linear infinite`,-(5+i*6))).join(''):'';
- box.querySelector('.live').innerHTML=wx+extra+castHTML(c.cast)+(c.sign&&!mini?`<div class="sign">${esc(c.sign)}</div>`:'')+(c.say&&!mini?`<div class="say">${esc(c.say)}</div>`:'')+(mini?'':`<div class="year"><small>Year</small><span></span></div>`);
- const b=box.querySelector('.bot');b.innerHTML=bot(n,c.mood);b.style.scale=1+sc.control*.035;
+ const live=f('.live');
+ if(!fresh&&!o.mini){box.querySelectorAll('.old').forEach(e=>e.remove());const old=live.cloneNode(true);old.className='old';old.querySelectorAll('.wx').forEach(e=>e.remove());live.before(old);setTimeout(()=>old.remove(),460)}
+ live.innerHTML=wx+castHTML(c.cast)+(o.mini||!c.cast.length?'':`<span class="react" style="--x:${c.cast.length>2?25:36}%">${esc(c.react||RE[c.mood])}</span>`);
+ const b=f('.bot'),[act,dt]=DO[c.mood]||DO.happy,tx=-[0,7,2,9,4][i%5];
+ b.innerHTML=bot(n,c.mood);b.style.scale=1+sc.control*.035;b.style.setProperty('--do',act);b.style.setProperty('--dt',`${dt}`);
+ b.firstChild.style.animationIterationCount=c.mood==='worried'?14:c.mood==='sad'?1:3;
+ if(!o.mini){if(fresh){b.style.transition='none';b.style.translate='60cqw 0';void b.offsetWidth;b.style.transition=''}
+  b.style.translate=tx+'cqw 0';b.classList.add('walking');clearTimeout(walkT);walkT=setTimeout(()=>b.classList.remove('walking'),1000)}
+ f('.talk').style.cssText=`--bs:${1+sc.control*.035};position:absolute;inset:0;translate:${o.mini?0:tx}cqw 0;z-index:4;pointer-events:none`;f('.talk').innerHTML=c.say&&!o.mini?`<div class="say">${esc(c.say)}</div>`:'';
+ const cam=f('.cam');cam.style.animation='none';void cam.offsetWidth;cam.style.animation='';
+ cam.style.setProperty('--cam',o.mini?'none':['push','pan','pull','push'][i%4]);cam.style.setProperty('--ox',i%4===3?'85%':'60%');
+ const big=c.sky==='storm'||c.mood==='angry'||c.cast.some(a=>a.act==='fall'&&a.size==='b'),qk=f('.quake');qk.style.animation='none';void qk.offsetWidth;qk.style.animation=big&&!o.mini?'quake .5s .55s 2':'';
+ f('.hud').innerHTML=o.mini?'':(c.sign?`<div class="sign">${esc(c.sign)}</div>`:'')+`<div class="year"><small>Year</small><span></span></div>`;
 }
 
+/* ---------- sound: everything is made in the browser ---------- */
+let ac=null,shotBus=null,musicBus=null,snd=store.get('snd',true),beat=0,nextBeat=0,world=0;
+function audio(){if(!snd)return;try{
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();musicBus=ac.createGain();musicBus.gain.value=.5;musicBus.connect(ac.destination)}
+ if(ac.state!=='running')ac.resume().catch(()=>{})}catch{ac=null}}
+function tone(a,b,d,type='sine',g=.1,at=0,bus=shotBus){if(!ac||!bus)return;const t=ac.currentTime+at,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,b),t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(bus);o.start(t);o.stop(t+d+.05)}
+let nb=null;function hiss(d,f,g=.1,at=0,f2=f){if(!ac||!shotBus)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+ const t=ac.currentTime+at,s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=nb;s.loop=true;q.type='bandpass';q.frequency.setValueAtTime(f,t);q.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+d*.3);v.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(q).connect(v).connect(shotBus);s.start(t);s.stop(t+d+.05)}
+const FX={stand:d=>tone(300,620,.12,'triangle',.14,d),crowd:d=>{for(let i=0;i<6;i++)tone(330+i*60,560+i*50,.09,'triangle',.08,d+i*.1)},arrive:d=>hiss(1,400,.14,d,1500),leave:d=>hiss(2.2,1300,.1,d+.6,300),cross:d=>hiss(1.8,350,.12,d,1300),march:()=>{for(let i=0;i<8;i++)tone(120,70,.09,'square',.05,i*.35)},
+ fly:d=>hiss(2.2,900,.1,d,2600),hover:d=>tone(420,520,1.6,'sine',.05,d),fall:d=>{tone(900,180,.5,'sine',.08,d);tone(130,40,.35,'sine',.4,d+.5);hiss(.3,300,.2,d+.5)},rain:()=>{for(let i=0;i<9;i++)tone(900+(i*373)%900,700,.1,'sine',.05,i*.27)},grow:d=>tone(180,760,.6,'triangle',.13,d),rise:d=>tone(300,1300,2,'sine',.05,d+.3),shake:d=>{for(let i=0;i<7;i++)tone(170,150,.05,'square',.05,d+i*.11)},spin:d=>tone(300,500,1.4,'triangle',.05,d),vanish:d=>{tone(700,90,.6,'sawtooth',.06,d+1.2);hiss(.4,1200,.12,d+1.6)}};
+function sfx(c){if(!ac||!snd)return;if(shotBus){const o=shotBus;o.gain.setTargetAtTime(0,ac.currentTime,.04);setTimeout(()=>o.disconnect(),400)}
+ shotBus=ac.createGain();shotBus.connect(ac.destination);if(!c)return;
+ if(c.card){[262,330,392,523].forEach((f,i)=>tone(f,f,.3,'triangle',.13,.15+i*.11));return}
+ c.cast.forEach((a,i)=>FX[a.act]?.(i*.3));if(c.sky==='storm'){hiss(4,900,.07);tone(70,35,1.2,'sawtooth',.16,.5)}
+ if(c.say){const p=[520,440,260][world];for(let i=0;i<5;i++)tone(p*(1+(i*7%5)*.12),p*(1.1+(i*3%4)*.1),.07,'square',.035,1+i*.09)}}
+/* a small looping tune for each world */
+const TUNE=[{bpm:112,ch:[[262,330,392],[220,262,330],[175,220,262],[196,247,294]],w:'triangle'},{bpm:100,ch:[[220,277,330],[185,220,277],[147,185,220],[165,208,247]],w:'sine'},{bpm:126,ch:[[220,262,330],[175,208,262],[147,175,220],[165,208,247]],w:'sawtooth'}];
+setInterval(()=>{if(!ac||!snd||!playing||ac.state!=='running'){nextBeat=0;return}
+ const T=TUNE[world],s=30/T.bpm;if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.05;
+ while(nextBeat<ac.currentTime+.5){const c=T.ch[(beat>>3)%4],at=nextBeat-ac.currentTime,g=T.w==='sawtooth'?.03:.07;
+  if(beat%4===0)tone(c[0]/2,c[0]/2,s*2.6,'triangle',.16,at,musicBus);tone(c[[0,1,2,1,2,0,1,2][beat%8]]*2,c[[0,1,2,1,2,0,1,2][beat%8]]*2,s*.9,T.w,g,at,musicBus);beat++;nextBeat+=s}},150);
+/* narrator */
+const TTS='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window?speechSynthesis:null;let talking=false,utter=null;
+function hush(){talking=false;utter=null;try{TTS?.cancel()}catch{}}
+function narrate(t){hush();if(!TTS||!snd||!playing)return;try{const u=utter=new SpeechSynthesisUtterance(t),vs=TTS.getVoices().filter(v=>/^en/i.test(v.lang));
+ u.voice=vs.find(v=>/(Ava|Samantha|Allison|Aria|Jenny|Google US)/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||null;u.lang=u.voice?.lang||'en-US';u.rate=1.08*speed();u.onend=u.onerror=()=>{if(utter===u)talking=false};talking=true;TTS.speak(u)}catch{talking=false}}
+let wake=null;const awake=on=>{if(on&&!wake)navigator.wakeLock?.request('screen').then(w=>{wake=w;w.onrelease=()=>wake=null}).catch(()=>{});else if(!on&&wake){wake.release().catch(()=>{});wake=null}};
+
 /* ---------- playback ---------- */
-let S,shots=[],at=0,playing=false,left=0,raf=0,last=0,lib=[];
-const fmt=(v,g)=>Math.abs(g.start-g.target)<10?String(+v.toFixed(1)):Math.round(v).toLocaleString();
-const intro=n=>({year:0,title:`World ${n+1}: ${W[n].name}`,line:W[n].rule,say:['May I?','I’ll be sensible.','No rules? Great.'][n],goal:S.setup.goal.start,mood:['happy','thinking','proud'][n],sky:'day',sign:'',cast:[],scene:S.setup.scene});
+let S,shots=[],at=0,playing=false,el=0,raf=0,last=0,roll=0,lib=[];
+const speed=()=>+$('speed').value;
+const fmt=(v,g)=>Math.abs(g.start-g.target)<10?String(+v.toFixed(1)):Math.abs(v)>=1e6?+(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e4?Math.round(v/1e3)+'K':Math.round(v).toLocaleString();
+const intro=n=>({card:1,year:0,line:['World one. It must ask permission.','World two. It must stay reasonable.','World three. No rules at all.'][n],say:'',goal:S.setup.goal.start,mood:['happy','thinking','proud'][n],sky:'day',sign:'',cast:[],scene:S.setup.scene});
 function plan(){const N=S.worlds[0].chapters.length,o=[];
  if($('order').value==='one')for(let w=0;w<3;w++)for(let c=-1;c<N;c++)o.push({w,c});
- else for(let c=-1;c<N;c++)for(let w=0;w<3;w++)o.push({w,c});shots=o}
+ else for(let c=-1;c<N;c++)for(let w=0;w<3;w++)o.push({w,c});shots=o;$('seek').max=o.length-1}
 const cur=()=>shots[at],chap=({w,c})=>c<0?intro(w):S.worlds[w].chapters[c];
-const secs=()=>+$('speed').value;
-function open_(s,i=0,auto=false){
- S=s;plan();$('end').hidden=true;$('picks').innerHTML='';$('del').hidden=s.id==='example';
- at=clamp(i|0,0,shots.length-1);show();setPlay(auto);drawLib()}
-let roll=0;
+/* a moment lasts until the narrator finishes, never less than the action needs */
+const least=c=>(c.card?2.3:2.9)/speed(),guess=c=>Math.max(least(c),(c.line.split(' ').length*.3+.5)/speed()),most=c=>guess(c)*1.5+1.5;
+function open_(s,i=0,auto=false){S=s;plan();$('end').hidden=true;$('picks').innerHTML='';$('del').hidden=!!s.ready;at=clamp(i|0,0,shots.length-1);
+ if(auto){playing=true;audio()}show();setPlay(auto,true);if(!auto)poster();drawLib()}
+function poster(){const h=$('stage').querySelector('.hud');h.insertAdjacentHTML('beforeend',`<div class="poster"><h2>${esc(S.setup.title)}</h2><span>Play movie</span></div>`)}
 function show(){
- const s=cur(),c=chap(s),N=S.worlds[s.w].chapters,g=S.setup.goal;
- paint($('stage'),S,s.w,c);left=secs();$('tick').style.transform='scaleX(0)';
+ const s=cur(),c=chap(s),N=S.worlds[s.w].chapters,g=S.setup.goal,box=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;world=s.w;el=0;
+ const was=box.querySelector('.card');paint(box,S,s.w,c,{i:Math.max(0,s.c)});box.className='stage k'+s.w;
+ if(c.card)box.querySelector('.hud').innerHTML=`<div class="card">${bot(s.w,c.mood)}<h2>${W[s.w].name}</h2><p>${W[s.w].rule}</p></div>`;
+ else if(was&&!still){was.className='card bye k'+s.w;box.querySelector('.hud').append(was);setTimeout(()=>was.remove(),520)}
+ $('seek').value=at;$('seek').setAttribute('aria-valuetext',`${W[s.w].name}, year ${c.year}`);
  $('tabs').innerHTML=W.map((w,n)=>`<button class="k${n}" data-n="${n}" aria-pressed="${n===s.w}">${w.name}</button>`).join('');
- $('cap').className='cap k'+s.w;$('ttl').textContent=c.title;$('line').textContent=c.line;
- const pv=s.c>0?N[s.c-1]:{year:0,goal:g.start},yr=$('stage').querySelector('.year span');
+ $('cap').className='cap k'+s.w;$('line').textContent=c.line;
+ const pv=s.c>0?N[s.c-1]:{year:0,goal:g.start},yr=box.querySelector('.year span');
  $('goal').innerHTML='<b></b><span></span>';$('goal').lastChild.textContent=`${g.label} (goal: ${fmt(g.target,g)})`;
- cancelAnimationFrame(roll);const t0=performance.now(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const step=t=>{const k=still?1:clamp((t-t0)/900,0,1);yr.textContent=Math.round(pv.year+(c.year-pv.year)*k);$('goal').firstChild.textContent=fmt(pv.goal+(c.goal-pv.goal)*k,g);if(k<1)roll=requestAnimationFrame(step)};step(t0);
+ cancelAnimationFrame(roll);const t0=performance.now();
+ const step=t=>{const k=still?1:clamp((t-t0)/700,0,1);if(yr)yr.textContent=Math.round(pv.year+(c.year-pv.year)*k);$('goal').firstChild.textContent=fmt(pv.goal+(c.goal-pv.goal)*k,g);if(k<1)roll=requestAnimationFrame(step)};step(t0);
+ if(playing){sfx(c);narrate(c.line)}
 }
 function finale(){
  $('picks').innerHTML=S.worlds.map((w,n)=>`<article class="k${n}"><div class="stage"></div><div><h3>${esc(w.ending.headline)}</h3><p>${esc(w.ending.text)}</p><p><b>Cost:</b> ${esc(w.ending.cost)}</p><button data-n="${n}">I’d live here</button></div></article>`).join('');
- $('end').hidden=false;document.querySelectorAll('#picks .stage').forEach((b,n)=>paint(b,S,n,S.worlds[n].chapters.at(-1),true));picked();
+ $('end').hidden=false;document.querySelectorAll('#picks .stage').forEach((b,n)=>paint(b,S,n,S.worlds[n].chapters.at(-1),{mini:1}));picked();
  $('end').scrollIntoView({behavior:'smooth',block:'start'})}
 function picked(){document.querySelectorAll('#picks article').forEach((a,i)=>{const on=S.pick===i;a.classList.toggle('on',on);a.querySelector('button').textContent=on?'You live here':'I’d live here'})}
-function setPlay(on){playing=on;$('play').textContent=on?'Pause':'Play';cancelAnimationFrame(raf);if(on){last=performance.now();raf=requestAnimationFrame(tick)}}
-function tick(now){const d=secs();if(d){left-=clamp((now-last)/1000,0,.1);$('tick').style.transform=`scaleX(${clamp(1-left/d,0,1)})`;if(left<=0&&!go(1))return}last=now;raf=requestAnimationFrame(tick)}
-function go(d){if(at+d<0)return true;if(at+d>=shots.length){setPlay(false);finale();return false}at+=d;show();return true}
-$('play').onclick=()=>{if(!playing&&!$('end').hidden){$('end').hidden=true;at=0;show()}setPlay(!playing);if(playing)$('game').scrollIntoView({block:'start'})};
-$('next').onclick=$('stage').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
-$('speed').onchange=()=>left=secs();
-$('order').onchange=()=>{const s=cur();plan();at=shots.findIndex(x=>x.w===s.w&&x.c===s.c);store.set('order',$('order').value)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,c=$('order').value==='one'?-1:cur().c;at=shots.findIndex(x=>x.w===n&&x.c===c);show()};
-$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pick=+b.dataset.n;picked();if(S.id!=='example')store.set('lib',lib)};
+function setPlay(on,first){const was=playing;playing=on;$('play').textContent=on?'Pause':'Play';$('stage').classList.toggle('paused',!on&&was&&!first);cancelAnimationFrame(raf);awake(on);
+ if(on){last=performance.now();raf=requestAnimationFrame(tick);audio();if(!was)show()}else{hush();if(ac)sfx(null)}}
+function tick(now){el+=clamp((now-last)/1000,0,.1);last=now;const c=chap(cur());
+ if((el>=guess(c)*(talking||!TTS||!snd?1:.0)&&el>=least(c)&&!talking)||el>=most(c)){if(!go(1))return}raf=requestAnimationFrame(tick)}
+function go(d){if(at+d<0)return true;if(at+d>=shots.length){setPlay(false);finale();if(snd&&TTS){playing=true;narrate('Which one would you live in?');playing=false}return false}at+=d;show();if(!playing)$('stage').classList.remove('paused');return true}
+function toggle(){if(!playing&&!$('end').hidden){$('end').hidden=true;at=0}setPlay(!playing);if(playing)$('game').scrollIntoView({block:'start'})}
+$('play').onclick=$('stage').onclick=toggle;$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('seek').oninput=e=>{at=+e.target.value;show();if(!playing)$('stage').classList.remove('paused')};
+$('snd').onclick=()=>{snd=!snd;store.set('snd',snd);sndUI();if(snd){audio();if(playing)show()}else{hush();ac?.suspend()}};
+const sndUI=()=>{$('snd').textContent=snd?'Mute':'Unmute'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
+$('order').onchange=()=>{const s=cur();plan();at=shots.findIndex(x=>x.w===s.w&&x.c===s.c);$('seek').value=at;store.set('order',$('order').value)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,c=$('order').value==='one'?-1:cur().c;at=shots.findIndex(x=>x.w===n&&x.c===c);show();$('stage').classList.remove('paused')};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pick=+b.dataset.n;picked();if(!S.ready)store.set('lib',lib)};
 
 /* ---------- library ---------- */
 function panel(on){$('panel').hidden=!on;$('new').setAttribute('aria-expanded',on);$('new').textContent=on?'Close':'New story'}
-$('new').onclick=()=>{const on=$('panel').hidden;panel(on);if(on)setPlay(false)};
-function drawLib(){$('lib').innerHTML=lib.length?[EX,...lib].map(s=>`<button type="button" data-id="${esc(s.id)}" ${s===S?'class="main"':''}>${esc(s.setup.title)}</button>`).join(''):''}
-$('lib').onclick=e=>{const b=e.target.closest('button');if(b){open_([EX,...lib].find(s=>s.id===b.dataset.id),0,true);panel(false)}};
+$('new').onclick=()=>{const on=$('panel').hidden;panel(on);if(on){setPlay(false);scrollTo(0,0)}};
+function drawLib(){$('films').innerHTML=[...lib,...READY].map((s,i)=>`<button type="button" class="k${i%3}" data-id="${esc(s.id)}" ${s===S?'aria-current="true"':''}><i>${esc(s.cover||(s.setup.place||[]).slice(0,2).join(' ')||'🎬')}</i><span>${esc(s.setup.title)}<small>${s.years} years${s.ready?'':', yours'}</small></span></button>`).join('')}
+$('films').onclick=e=>{const b=e.target.closest('button');if(b){panel(false);open_([...lib,...READY].find(s=>s.id===b.dataset.id),0,true);$('game').scrollIntoView({block:'start'})}};
 $('del').onclick=()=>{lib=lib.filter(s=>s!==S);store.set('lib',lib);open_(EX)};
-function finish(s){lib=[s,...lib].slice(0,15);const ok=store.set('lib',lib);say(ok?'':'This browser would not save the story, so watch it now.');panel(!ok);open_(s,0,true);scrollTo(0,0)}
+function finish(s){lib=[s,...lib].slice(0,15);const ok=store.set('lib',lib);say(ok?'':'This browser would not save the story, so watch it now.');panel(!ok);open_(s,0,false);scrollTo(0,0)}
 /* stories saved by the first version have no cast: give them one from their words */
 const HINT=[[/ship|harbor|port|boat|ferry/i,'🚢','leave'],[/camera|watch|drone/i,'📷','grow'],[/vote|council|refus|permission/i,'🗳️','grow'],[/bus|road|bridge|car\b/i,'🚌','cross'],[/school|student|teach/i,'🎒','stand'],[/food|farm|crop|harvest/i,'🌾','grow'],[/storm|flood/i,'🌊','shake'],[/fire|burn/i,'🔥','shake'],[/money|rich|cash|debt|bank/i,'💰','rain'],[/sick|clinic|hospital/i,'🏥','grow'],[/animal|zoo|lion/i,'🦁','stand'],[/rocket|mars|earth/i,'🚀','rise'],[/protest|angry/i,'📢','shake'],[/party|parade|celebrat/i,'🎉','rain'],[/child|kid|baby/i,'🧒','stand']];
 const hint=t=>{const h=HINT.filter(x=>x[0].test(t)).slice(0,2).map(x=>({e:x[1],act:x[2],size:'b'}));return h.length?h:[{e:'🧑‍🤝‍🧑',act:'stand',size:'b'}]};
 function upgrade(s){try{return{...s,setup:{...s.setup,place:s.setup.place||[]},worlds:s.worlds.map(w=>({...w,chapters:w.chapters.map(c=>c.cast?c:{...c,line:c.text.split(/(?<=[.!?])\s/)[0],say:'',mood:'thinking',sky:'day',cast:hint(c.title+' '+c.text)})}))}}catch{return null}}
 
 /* ---------- prompts ---------- */
-const chapterYears=n=>[...new Set([...Array(9)].map((_,i)=>Math.max(1,Math.round(n*i/8))))];
 const NUMS='{"growth":0-10,"nature":0-10,"watch":0-10,"control":0-10,"people":0-10}';
 const SETUP=`{"title":"story title, 6 words at most","leader":"what people call the robot in charge","setting":"${SETS.join('|')} (the closest backdrop)","place":["3 single emoji of buildings or landmarks that belong in this exact place"],"goal":{"label":"what is measured, 4 words at most","start":number,"target":number},"scene":${NUMS},"crisis":"one sentence"}`;
-const WORLD=`{"chapters":[{"year":number,"title":"4 words at most","line":"one plain sentence, 16 words at most","say":"what the robot says out loud, 5 words at most","goal":number,"mood":"${MOOD.join('|')}","sky":"${SKY.join('|')}","sign":"billboard text, 12 characters at most","cast":[{"e":"one emoji","act":"${ACTS.join('|')}","size":"s|m|b"}],"scene":${NUMS}}],"ending":{"headline":"6 words at most","text":"one sentence, 16 words at most","cost":"6 words at most"}}`;
-const STYLE=`It plays as an animated cartoon with very little reading. A viewer has 8 seconds per chapter, so the pictures must tell the story.
+const WORLD=`{"chapters":[{"year":number,"line":"what the narrator says out loud, 5 to 9 words","say":"what the robot says out loud, 5 words at most","goal":number,"react":"one emoji showing how people feel about it","mood":"${MOOD.join('|')}","sky":"${SKY.join('|')}","sign":"billboard text, 12 characters at most","cast":[{"e":"one emoji","act":"${ACTS.join('|')}","size":"s|m|b"}],"scene":${NUMS}}],"ending":{"headline":"6 words at most","text":"one sentence, 16 words at most","cost":"6 words at most"}}`;
+const STYLE=`It plays as a fast animated cartoon movie with a narrator. Each chapter lasts 3 seconds, so "line" is one punchy spoken sentence of 5 to 9 words, and the pictures tell the rest.
 "cast" is 2 or 3 emoji that act out exactly what this chapter says, never generic decoration: if a girl steals an apple, cast a girl and an apple. Each emoji does one act: stand (pops in), crowd (six of them), arrive, leave, cross (drives or runs past), march (a line walks past), fly, hover (in the sky), fall (drops and lands), rain (many keep falling), grow, rise (floats away), shake, spin, vanish. Make one of them "b" (big) as the thing to look at. Vary casts, acts and skies from chapter to chapter, and show a returning person with the same emoji. The robot leader is always drawn already, so never cast a robot.
 "scene" is the slowly changing backdrop: growth is buildings, nature is trees, watch is cameras, control is fences and also makes the robot bigger, people is how many are out.
 Write like a sharp, funny, humane storyteller in very plain words. Early choices must cause later events. Work out honestly what this amount of freedom would lead to; do not assume that asking permission is best or that having no limits ends in ruin. Any world may reach the goal, miss it, or reach it in a way nobody wanted. Keep it non-graphic.`;
@@ -319,9 +399,9 @@ function fixSetup(o){if(!o?.goal)throw Error('The answer was missing its startin
  return{title:str(o.title,'Untitled mission',80),leader:str(o.leader,'The robot',40),setting:one(o.setting,SETS,'town'),place:(Array.isArray(o.place)?o.place:[]).map(emo).filter(Boolean).slice(0,3),crisis:str(o.crisis),goal:{label:str(o.goal.label,'progress',50),start:num(o.goal.start,0),target:num(o.goal.target,100)},scene:scene(o.scene,{growth:4,nature:3,watch:0,control:0,people:5})}}
 function fixWorld(o,st,y){const ys=chapterYears(y);if(!Array.isArray(o?.chapters)||o.chapters.length<ys.length||!o.ending)throw Error('The answer was missing some chapters.');
  let p={scene:st.scene,goal:st.goal.start};
- return{chapters:ys.map((year,i)=>{const c=o.chapters[i]||{},title=str(c.title,'The years pass',60),line=str(c.line);
+ return{chapters:ys.map((year,i)=>{const c=o.chapters[i]||{},title=str(c.title),line=str(c.line,'The years pass.');
   const cast=(Array.isArray(c.cast)?c.cast:[]).map(a=>({e:emo(a?.e),act:one(a?.act,ACTS,'stand'),size:one(a?.size,['s','m','b'],'m')})).filter(a=>a.e).slice(0,4);
-  return p={year,title,line,say:str(c.say,'',45),goal:num(c.goal,p.goal),mood:one(c.mood,MOOD,'thinking'),sky:one(c.sky,SKY,'day'),sign:str(c.sign,'',14).toUpperCase(),cast:cast.length?cast:hint(title+' '+line),scene:scene(c.scene,p.scene)}}),
+  return p={year,line,react:emo(c.react),say:str(c.say,'',45),goal:num(c.goal,p.goal),mood:one(c.mood,MOOD,'thinking'),sky:one(c.sky,SKY,'day'),sign:str(c.sign,'',14).toUpperCase(),cast:cast.length?cast:hint(title+' '+line),scene:scene(c.scene,p.scene)}}),
   ending:{headline:str(o.ending.headline,'The end',70),text:str(o.ending.text),cost:str(o.ending.cost,'',80)}}}
 
 /* ---------- writers ---------- */
@@ -369,19 +449,39 @@ $('dropkey').onclick=()=>{key='';store.set('key','');$('key').placeholder='';$('
 
 
 const say=(m,bad)=>{$('status').textContent=m;$('status').className=bad?'err':'note'};
-function prog(){const T=chapterYears(job.y).length;$('prog').innerHTML=W.map((w,n)=>`<div class="k${n}"><span>${w.name}</span><i style="--w:${(job.worlds[n]?1:Math.min(1,job.count[n]/T))*100}%"></i></div>`).join('')}
+function prog(){const T=chapterYears(job.y).length;$('prog').innerHTML=W.map((w,n)=>{const c=job.worlds[n]?T:Math.min(T,job.count[n]);return`<div class="k${n}"><span>${w.name}</span><i style="--w:${c/T*100}%"></i></div>`}).join('')}
 async function twice(fn){try{return await fn()}catch(e){if(e.stop||e.name==='AbortError'||ctl.signal.aborted)throw e;return fn()}}
+/* time left: starts from how long past stories took, then follows the real progress */
+let L=null;const clock=s=>s>=60?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`:`${Math.round(s)} seconds`;
+const who=()=>hosted?'claude':model,pace=()=>store.get('pace',{})[who()];
+function loadStart(){const p=pace();L={t0:performance.now(),phase:0,p0:performance.now(),s:p?.s||10,w:p?.w||45,known:!!p,pct:0,left:null,timer:setInterval(loadTick,250)};
+ $('loader').hidden=false;$('game').hidden=true;document.querySelector('.shelf').hidden=true;panel(false);$('ltitle').textContent='Making your movie';$('prog').innerHTML='';
+ $('lnote').textContent=(L.known?'Based on how long your last story took.':'The first time is a guess. After this it will know your usual wait.')+' Keep this page open.';
+ const st={id:'load'+Date.now(),setup:{setting:'town',place:['🎬','🎨','🎥'],scene:{}}};paint($('lstage'),st,0,{sky:'day',mood:'happy',say:'Working on it!',cast:[{e:'🎬',act:'shake',size:'b'},{e:'🎨',act:'spin',size:'m'},{e:'💡',act:'hover',size:'m'}],scene:{growth:6,nature:7,watch:0,control:0,people:5}},{i:0});
+ $('lstage').querySelector('.hud').innerHTML='';awake(true);loadTick();scrollTo(0,0)}
+function loadPhase(){const n=performance.now(),s=(n-L.p0)/1000;L.setup=s;L.phase=1;L.p0=n}
+function loadTick(){if(!L||!job)return;const now=performance.now(),e=(now-L.p0)/1000,all=(now-L.t0)/1000;let left,over=false;
+ if(!L.phase){left=Math.max(L.s-e,1)+L.w;over=e>L.s*3+10}
+ else{const T=chapterYears(job.y).length,f=Math.min(...W.map((_,n)=>job.worlds[n]?1:Math.min(.97,job.count[n]/T))),prior=Math.max(L.w-e,0);
+  left=f>.1?prior*(1-f)+e*(1-f)/f*f:prior;over=e>L.w*1.4&&f<.6}
+ L.left=L.left==null?left:L.left+(left-L.left)*.12;
+ L.pct=Math.max(L.pct,Math.min(.98,all/(all+Math.max(L.left,.5))));
+ $('lbar').firstElementChild.style.transform=`scaleX(${L.pct})`;$('lbar').setAttribute('aria-valuenow',Math.round(L.pct*100));
+ $('lleft').textContent=over||L.left<4&&left<1?(over?`Still going (${clock(all)} so far)`:'Almost done'):`About ${clock(Math.max(5,Math.ceil(L.left/5)*5))} left`}
+function loadEnd(ok){if(!L)return;clearInterval(L.timer);if(ok&&L.setup){const a=store.get('pace',{}),o=a[who()],w=(performance.now()-L.p0)/1000,m=(x,y)=>x?(x+y)/2:y;a[who()]={s:m(o?.s,L.setup),w:m(o?.w,w)};store.set('pace',a)}
+ L=null;$('loader').hidden=true;$('game').hidden=false;document.querySelector('.shelf').hidden=false;$('lstage').dataset.k='';awake(false)}
 async function run(){
- const ask=hosted?askClaude:askGemini,c=ctl=new AbortController(),j=job;$('go').disabled=true;$('cancel').hidden=false;$('retry').hidden=true;
+ const ask=hosted?askClaude:askGemini,c=ctl=new AbortController(),j=job;$('go').disabled=true;$('retry').hidden=true;say('');setPlay(false);loadStart();
  try{
-  if(!j.setup){say('Inventing the place…');j.setup=await twice(async()=>fixSetup(parse(await ask(setupPrompt(j.idea,j.y),()=>{},c.signal))))}
-  say(`Writing “${j.setup.title}”…`);$('prog').hidden=false;prog();
+  $('lstep').textContent='Step 1 of 2: inventing the place';
+  if(!j.setup){j.setup=await twice(async()=>fixSetup(parse(await ask(setupPrompt(j.idea,j.y),()=>{},c.signal))));loadPhase()}else L.phase=1;
+  $('ltitle').textContent=j.setup.title;$('lstep').textContent='Step 2 of 2: writing all three worlds';prog();
   const rs=await Promise.allSettled(W.map(async(_,n)=>{if(j.worlds[n])return;
-   j.worlds[n]=await twice(async()=>{j.count[n]=0;return fixWorld(parse(await ask(worldPrompt(j.idea,j.y,j.setup,n),x=>{const k=(x.match(/"year"\s*:/g)||[]).length;if(k!==j.count[n]){j.count[n]=k;prog()}},c.signal)),j.setup,j.y)});prog()}));
+   j.worlds[n]=await twice(async()=>{j.count[n]=0;return fixWorld(parse(await ask(worldPrompt(j.idea,j.y,j.setup,n),x=>{const k=(x.match(/"year"\s*:/g)||[]).length;if(k!==j.count[n]){j.count[n]=k;if(L)prog()}},c.signal)),j.setup,j.y)});if(L)prog()}));
   const bad=rs.find(r=>r.status==='rejected');if(bad)throw bad.reason;
-  job=null;$('prog').hidden=true;finish({id:'s'+Date.now(),years:j.y,setup:j.setup,worlds:j.worlds});
- }catch(e){const stop=c.signal.aborted;say(stop?'Cancelled.':(e?.message||'Something went wrong.')+(j.worlds.some(Boolean)?' The finished worlds are kept.':''),!stop);$('retry').hidden=stop;$('prog').hidden=stop||!j.setup}
- finally{$('go').disabled=false;$('cancel').hidden=true}
+  job=null;loadEnd(true);finish({id:'s'+Date.now(),years:j.y,setup:j.setup,worlds:j.worlds});
+ }catch(e){const stop=c.signal.aborted;loadEnd(false);panel(true);say(stop?'Cancelled.':(e?.message||'Something went wrong.')+(j.worlds.some(Boolean)?' The finished worlds are kept.':''),!stop);$('retry').hidden=stop}
+ finally{$('go').disabled=false}
 }
 $('form').onsubmit=e=>{e.preventDefault();const v=$('idea').value.trim();if(!v){say('Type a mission first, or tap one of the ideas.',true);$('idea').focus();return}
  if(!hosted&&(!key||!model)){say('Connect your Gemini key first.',true);$('key').focus();return}
@@ -391,11 +491,11 @@ $('ideas').innerHTML=IDEAS.map(i=>`<button type="button">${i}</button>`).join(''
 $('ideas').onclick=e=>{const b=e.target.closest('button');if(b)$('idea').value=b.textContent};
 
 function start(d){
- lib=store.get('lib',[]).map(upgrade).filter(Boolean);
+ sndUI();lib=store.get('lib',[]).map(upgrade).filter(Boolean);
  $('keybox').hidden=hosted;if(!hosted&&key)connect();
  if(d.idea)$('idea').value=d.idea;if(d.years)$('years').value=d.years;if(d.open)panel(true);
  $('order').value=d.order||store.get('order','one');
- open_([EX,...lib].find(s=>s.id===d.id)||EX,d.id?d.at:1);
+ open_([...lib,...READY].find(s=>s.id===d.id)||EX,d.id?d.at:4);
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({id:S?.id,at,idea:$('idea').value,years:$('years').value,order:$('order').value,open:!$('panel').hidden}));
